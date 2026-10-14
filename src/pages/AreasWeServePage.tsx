@@ -21,9 +21,9 @@ export default function AreasWeServePage() {
       <section className="section-padding bg-white">
         <div className="container-max max-w-4xl">
           <div className="text-center mb-16">
-            <h1 className="font-display font-bold text-3xl sm:text-4xl text-navy-900 mb-6 leading-tight">
+            <h2 className="font-display font-bold text-3xl sm:text-4xl text-navy-900 mb-6 leading-tight">
               Electrical Service Areas
-            </h1>
+            </h2>
             <p className="text-lg text-charcoal-600 leading-relaxed">
               Based in College Park, GA, D Best Electrical Service is your local, trusted electrician. We specialize in residential electrical installation, repair, and wiring for homeowners across the following communities. Whether you're dealing with an urgent electrical issue or planning a major home renovation, our licensed professionals are ready to help.
             </p>

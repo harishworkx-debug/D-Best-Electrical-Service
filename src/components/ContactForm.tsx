@@ -138,7 +138,7 @@ export default function ContactForm() {
               value={form.phone}
               onChange={(e) => handleChange('phone', e.target.value)}
               className={`input-field pl-10 ${errors.phone ? 'border-red-400' : ''}`}
-              placeholder="404-000-0000"
+              placeholder="470-000-0000"
             />
           </div>
           {errors.phone && <p className="mt-1 text-xs text-red-600">{errors.phone}</p>}
@@ -223,7 +223,7 @@ export default function ContactForm() {
       </button>
 
       <p className="text-xs text-charcoal-400 text-center">
-        By submitting this form, you agree to be contacted about your electrical service request.
+        Your request is sent directly to D Best Electrical Service. We never sell or share your information.
       </p>
     </form>
   );

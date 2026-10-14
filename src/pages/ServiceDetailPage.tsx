@@ -28,10 +28,10 @@ export default function ServiceDetailPage({ staticSlug }: { staticSlug?: string 
         description={service.metaDescription}
         canonicalPath={service.slug}
         breadcrumbs={[
-          { name: 'Home', url: 'https://dbestelectricalservice.com/' },
-          { name: 'Electrical Services', url: 'https://dbestelectricalservice.com/#services' },
-          { name: service.shortTitle, url: `https://dbestelectricalservice.com/${service.slug}` },
-          { name: `${businessInfo.city}, GA`, url: `https://dbestelectricalservice.com/${service.slug}` }
+          { name: 'Home', url: 'https://www.dbestelectricalservice.com/' },
+          { name: 'Electrical Services', url: 'https://www.dbestelectricalservice.com/electrical-services' },
+          { name: service.shortTitle, url: `https://www.dbestelectricalservice.com/${service.slug}` },
+          { name: `${businessInfo.city}, GA`, url: `https://www.dbestelectricalservice.com/${service.slug}` }
         ]}
       />
 
@@ -166,7 +166,7 @@ export default function ServiceDetailPage({ staticSlug }: { staticSlug?: string 
               Real Project Photos
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {service.gallery.map((img, i) => (
+              {service.gallery.map((img: string, i: number) => (
                 <div key={i} className="rounded-2xl overflow-hidden shadow-xl aspect-video">
                   <img src={img} alt={`${service.shortTitle} project photo ${i + 1}`} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
                 </div>

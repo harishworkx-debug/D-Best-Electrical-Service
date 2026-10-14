@@ -40,9 +40,9 @@ export default function ServicesPage() {
       <section className="section-padding bg-white">
         <div className="container-max max-w-4xl">
           <div className="text-center mb-16">
-            <h1 className="font-display font-bold text-3xl sm:text-4xl text-navy-900 mb-6 leading-tight">
+            <h2 className="font-display font-bold text-3xl sm:text-4xl text-navy-900 mb-6 leading-tight">
               Electrical Services in College Park, GA
-            </h1>
+            </h2>
             <p className="text-lg text-charcoal-600 leading-relaxed">
               Your home's electrical system is complex and critical to your family's safety and comfort. Whether you need a simple outlet repaired, a new ceiling fan installed, or a complete whole-home rewire, D Best Electrical Service provides the expertise and careful workmanship required to do the job right. We don't cut corners, and we don't guess—we diagnose, repair, and install according to the highest safety standards and the National Electrical Code.
             </p>

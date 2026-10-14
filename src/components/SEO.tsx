@@ -9,11 +9,13 @@ interface SEOProps {
   breadcrumbs?: Array<{name: string, url: string}>;
 }
 
-const BASE_URL = 'https://dbestelectricalservice.com/';
+const BASE_URL = 'https://www.dbestelectricalservice.com';
 
 export default function SEO({ title, description, canonicalPath, ogType = 'website', breadcrumbs }: SEOProps) {
   const location = useLocation();
-  const canonical = canonicalPath ? `${BASE_URL}${canonicalPath}` : `${BASE_URL}${location.pathname}`;
+  const rawPath = canonicalPath !== undefined ? canonicalPath : location.pathname;
+  const normalizedPath = rawPath.startsWith('/') ? rawPath : `/${rawPath}`;
+  const canonical = normalizedPath === '/' ? `${BASE_URL}/` : `${BASE_URL}${normalizedPath}`;
 
   useEffect(() => {
     document.title = title;

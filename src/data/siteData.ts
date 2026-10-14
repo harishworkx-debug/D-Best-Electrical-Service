@@ -3,7 +3,7 @@ export const businessInfo = {
   address: '1102 Dayna Dr, College Park, GA 30349, United States',
   phoneDisplay: '470-414-6473',
   phoneLink: 'tel:4704146473',
-  website: 'https://dbestelectricalservice.com/',
+  website: 'https://www.dbestelectricalservice.com/',
   googleMapsLink: 'https://maps.app.goo.gl/yvRf5kjx2muvp5Yw9',
   googleMapsEmbed:
     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3323.671635829515!2d-84.41949808868465!3d33.58787397322417!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88f4fc98a753df63%3A0x169586612bd7982d!2sD%20Best%20Electrical%20Service!5e0!3m2!1sen!2sin!4v1791357236134!5m2!1sen!2sin',
@@ -27,6 +27,7 @@ export interface ServiceData {
   process: { title: string; description: string }[];
   faqs: { question: string; answer: string }[];
   relatedServices: string[];
+  gallery?: string[];
 }
 
 export const services: ServiceData[] = [
@@ -40,7 +41,7 @@ export const services: ServiceData[] = [
     metaTitle:
       'Electrical Installation in College Park, GA | D Best Electrical Service',
     metaDescription:
-      'Professional electrical installation services in College Park, GA. Wiring, outlets, fixtures, panels and more. Call 470-414-6473 for a quote.',
+      'Professional electrical installation services in College Park, GA. Wiring, outlets, fixtures, panels and more. Call 470-414-6473.',
     heroImage:
       'https://images.pexels.com/photos/4981793/pexels-photo-4981793.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
     heroAlt:
@@ -1047,9 +1048,9 @@ export const generalFaqs = [
       'Call us at 470-414-6473. Tell us what you need, and we will arrange a time to visit your home, assess the work, and schedule the job.',
   },
   {
-    question: 'Do you provide free estimates?',
+    question: 'How do you assess and estimate project costs?',
     answer:
-      'We discuss your needs over the phone and provide an on-site assessment. Call us to talk through your project and we will explain the process.',
+      'We discuss your needs over the phone and provide a clear, on-site assessment before starting work. Call us to talk through your project and we will explain the process and pricing.',
   },
   {
     question: 'What should I do before the electrician arrives?',

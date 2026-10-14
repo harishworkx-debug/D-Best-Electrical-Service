@@ -42,9 +42,9 @@ export default function ServiceAreaDetailPage({ staticSlug }: { staticSlug?: str
         description={area.metaDescription}
         canonicalPath={area.slug}
         breadcrumbs={[
-          { name: 'Home', url: 'https://dbestelectricalservice.com/' },
-          { name: 'Areas We Serve', url: 'https://dbestelectricalservice.com/#areas' },
-          { name: area.name, url: `https://dbestelectricalservice.com/${area.slug}` }
+          { name: 'Home', url: 'https://www.dbestelectricalservice.com/' },
+          { name: 'Areas We Serve', url: 'https://www.dbestelectricalservice.com/areas-we-serve' },
+          { name: area.name, url: `https://www.dbestelectricalservice.com/${area.slug}` }
         ]}
       />
 

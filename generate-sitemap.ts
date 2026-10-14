@@ -10,7 +10,7 @@ import { services, serviceAreas } from './src/data/siteData.js';
 const DOMAIN = 'https://www.dbestelectricalservice.com';
 
 const staticPages = [
-  '',
+  '/',
   '/about',
   '/contact',
   '/faqs',
@@ -24,9 +24,10 @@ let sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 
 // Add static pages
 staticPages.forEach(page => {
+  const pageUrl = page === '/' ? `${DOMAIN}/` : `${DOMAIN}${page}`;
   sitemap += `  <url>
-    <loc>${DOMAIN}${page}</loc>
-    <lastmod>2026-10-08</lastmod>
+    <loc>${pageUrl}</loc>
+    <lastmod>2026-10-14</lastmod>
   </url>\n`;
 });
 
@@ -34,7 +35,7 @@ staticPages.forEach(page => {
 services.forEach(service => {
   sitemap += `  <url>
     <loc>${DOMAIN}/${service.slug}</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-10-14</lastmod>
   </url>\n`;
 });
 
@@ -42,7 +43,7 @@ services.forEach(service => {
 serviceAreas.forEach(area => {
   sitemap += `  <url>
     <loc>${DOMAIN}/${area.slug}</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-10-14</lastmod>
   </url>\n`;
 });
 

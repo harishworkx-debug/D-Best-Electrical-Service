@@ -47,10 +47,10 @@ export default function Footer() {
               ))}
               <li>
                 <Link
-                  to={`/${services[6]?.slug || 'electrical-panel-services-in-college-park-ga'}`}
+                  to="/electrical-services"
                   className="text-sm text-electric-400 font-medium hover:text-electric-300 transition-colors"
                 >
-                  View More Services
+                  View All Services →
                 </Link>
               </li>
             </ul>
@@ -71,10 +71,10 @@ export default function Footer() {
               ))}
               <li>
                 <Link
-                  to={`/${serviceAreas[5]?.slug || 'south-atlanta-ga'}`}
+                  to="/areas-we-serve"
                   className="text-sm text-electric-400 font-medium hover:text-electric-300 transition-colors"
                 >
-                  View More Areas
+                  View All Areas →
                 </Link>
               </li>
             </ul>
