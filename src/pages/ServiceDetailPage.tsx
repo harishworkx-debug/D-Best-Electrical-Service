@@ -31,7 +31,7 @@ export default function ServiceDetailPage({ staticSlug }: { staticSlug?: string 
           { name: 'Home', url: 'https://www.dbestelectricalservice.com/' },
           { name: 'Electrical Services', url: 'https://www.dbestelectricalservice.com/electrical-services' },
           { name: service.shortTitle, url: `https://www.dbestelectricalservice.com/${service.slug}` },
-          { name: `${businessInfo.city}, GA`, url: `https://www.dbestelectricalservice.com/${service.slug}` }
+          { name: 'College Park Electrician Hub', url: `https://www.dbestelectricalservice.com/electrician-college-park-ga` }
         ]}
       />
 
@@ -49,11 +49,13 @@ export default function ServiceDetailPage({ staticSlug }: { staticSlug?: string 
           <nav className="mb-4 flex flex-wrap items-center gap-2 text-xs text-white/50">
             <Link to="/" className="hover:text-electric-400 transition-colors">Home</Link>
             <span className="text-[10px]">&gt;</span>
-            <Link to="/#services" className="hover:text-electric-400 transition-colors">Electrical Services</Link>
+            <Link to="/electrical-services" className="hover:text-electric-400 transition-colors">Electrical Services</Link>
             <span className="text-[10px]">&gt;</span>
             <span className="text-white/70">{service.shortTitle}</span>
             <span className="text-[10px]">&gt;</span>
-            <span className="text-white/90 font-medium">{businessInfo.city}, GA</span>
+            <Link to="/electrician-college-park-ga" className="text-electric-300 hover:text-white transition-colors font-medium">
+              College Park Hub
+            </Link>
           </nav>
           <div className="flex items-start gap-4">
             <div className="w-14 h-14 rounded-xl bg-electric-400 flex items-center justify-center flex-shrink-0">
@@ -63,19 +65,35 @@ export default function ServiceDetailPage({ staticSlug }: { staticSlug?: string 
               })()}
             </div>
             <div>
+              {service.searchIntent && (
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-electric-400/20 text-electric-300 border border-electric-400/30 mb-3">
+                  <span>Search Intent: {service.searchIntent}</span>
+                </div>
+              )}
               <h1 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white leading-tight">
                 {service.title} in {businessInfo.city}, GA
               </h1>
               <p className="mt-3 text-base sm:text-lg text-white/70 leading-relaxed max-w-2xl">
                 {service.shortDescription}
               </p>
+              {service.targetQueryFocus && (
+                <p className="mt-2 text-xs sm:text-sm text-electric-300/90 font-medium">
+                  Primary Scope: {service.targetQueryFocus}
+                </p>
+              )}
             </div>
           </div>
-          <div className="mt-6">
+          <div className="mt-6 flex flex-wrap items-center gap-4">
             <a href={businessInfo.phoneLink} className="btn-primary">
               <Phone className="w-4 h-4" />
-              Call {businessInfo.phoneDisplay}
+              {service.customCta?.buttonText || `Call ${businessInfo.phoneDisplay}`}
             </a>
+            <span className="text-xs text-white/60">
+              Direct with Master Electrician Samuel Ware • Lic #EN213601 • Dispatched from{' '}
+              <Link to="/electrician-college-park-ga" className="text-electric-300 hover:underline">
+                College Park HQ
+              </Link>
+            </span>
           </div>
         </div>
       </section>
@@ -91,6 +109,29 @@ export default function ServiceDetailPage({ staticSlug }: { staticSlug?: string 
               <p className="text-base text-charcoal-600 leading-relaxed mb-6">
                 {service.overview}
               </p>
+
+              {/* Technical Standards & Code Compliance Block */}
+              {service.technicalStandards && service.technicalStandards.length > 0 && (
+                <div className="my-8 p-6 bg-navy-900/5 rounded-2xl border border-navy-100">
+                  <div className="flex items-center gap-2 mb-4">
+                    <ShieldCheck className="w-5 h-5 text-electric-600" />
+                    <h3 className="font-display font-bold text-lg text-navy-900">
+                      Technical Standards & Diagnostic Benchmarks
+                    </h3>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    {service.technicalStandards.map((std, idx) => (
+                      <div key={idx} className="bg-white p-4 rounded-xl border border-charcoal-100 shadow-sm">
+                        <span className="text-[11px] font-bold tracking-wider uppercase text-electric-600 block mb-1">
+                          {std.code}
+                        </span>
+                        <div className="font-semibold text-sm text-navy-900 mb-1">{std.spec}</div>
+                        <p className="text-xs text-charcoal-600 leading-relaxed">{std.benefit}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               <h3 className="font-display font-bold text-xl text-navy-900 mb-4 mt-10">
                 Common {service.title.toLowerCase().includes('installation') ? 'projects' : 'problems'} we handle
@@ -112,23 +153,31 @@ export default function ServiceDetailPage({ staticSlug }: { staticSlug?: string 
 
             <div className="lg:col-span-1">
               <div className="sticky top-24 space-y-6">
-                <div className="card p-6">
-                  <h3 className="font-display font-bold text-lg text-navy-900 mb-4">
-                    Ready to Get Started?
+                <div className="card p-6 border-t-4 border-electric-400">
+                  <span className="text-[11px] font-bold text-electric-600 tracking-wider uppercase block mb-1">
+                    Master Electrician Direct
+                  </span>
+                  <h3 className="font-display font-bold text-lg text-navy-900 mb-2">
+                    {service.customCta?.headline || `Schedule ${service.shortTitle}`}
                   </h3>
                   <p className="text-sm text-charcoal-600 mb-4 leading-relaxed">
-                    Call us today to discuss your {service.title.toLowerCase()} needs. We will
-                    arrange a visit and take care of the work.
+                    {service.customCta?.subheadline || `Speak directly with Master Electrician Samuel Ware for upfront diagnostic pricing and code-compliant repairs.`}
                   </p>
-                  <a href={businessInfo.phoneLink} className="btn-primary w-full">
+                  <a href={businessInfo.phoneLink} className="btn-primary w-full justify-center">
                     <Phone className="w-4 h-4" />
-                    Call {businessInfo.phoneDisplay}
+                    {service.customCta?.buttonText || `Call ${businessInfo.phoneDisplay}`}
                   </a>
+                  {service.customCta?.sidebarTip && (
+                    <div className="mt-4 p-3 bg-amber-50 rounded-lg border border-amber-200 text-xs text-navy-950 leading-relaxed">
+                      <strong className="text-amber-800 font-semibold block mb-0.5">Technician Field Note:</strong>
+                      {service.customCta.sidebarTip}
+                    </div>
+                  )}
                   <Link
                     to="/contact"
                     className="block text-center mt-3 text-sm font-semibold text-navy-700 hover:text-navy-900 transition-colors"
                   >
-                    Or send us a message
+                    Or request an appointment online
                   </Link>
                 </div>
 
@@ -265,29 +314,62 @@ export default function ServiceDetailPage({ staticSlug }: { staticSlug?: string 
         </section>
       )}
 
+        {/* Relevant Service Locations */}
         <section className="section-padding bg-charcoal-50">
           <div className="container-max">
-            <h2 className="font-display font-bold text-2xl sm:text-3xl text-navy-900 mb-8 leading-tight text-center">
-              Also Serving
-            </h2>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-              {serviceAreas.map((area) => (
-                <Link
-                  key={area.slug}
-                  to={`/${area.slug}`}
-                  className="flex items-center gap-2 p-3 rounded-lg bg-white shadow-sm border border-charcoal-100 hover:border-electric-300 hover:shadow-md transition-all"
-                >
-                  <MapPin className="w-4 h-4 text-electric-500 flex-shrink-0" />
-                  <span className="text-sm font-semibold text-navy-900">{area.name}</span>
-                </Link>
+            <div className="text-center max-w-2xl mx-auto mb-8">
+              <span className="text-xs font-bold text-electric-600 uppercase tracking-wider block mb-1">
+                Local Coverage
+              </span>
+              <h2 className="font-display font-bold text-2xl sm:text-3xl text-navy-900 leading-tight">
+                {service.shortTitle} Service Coverage
+              </h2>
+              <p className="text-sm text-charcoal-600 mt-2">
+                Available throughout College Park and neighboring South Metro Atlanta communities with direct dispatch from 1102 Dayna Dr:
+              </p>
+            </div>
+
+            <ul role="list" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl mx-auto">
+              {serviceAreas.slice(0, 6).map((area) => (
+                <li key={area.slug}>
+                  <Link
+                    to={`/${area.slug}`}
+                    className="flex items-center justify-between p-4 rounded-xl bg-white border border-charcoal-100 hover:border-electric-400 hover:shadow-sm transition-all group min-h-[52px]"
+                    aria-label={`${service.shortTitle} in ${area.name}`}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <MapPin className="w-4 h-4 text-electric-500 group-hover:scale-110 transition-transform flex-shrink-0" />
+                      <div>
+                        <div className="text-sm font-semibold text-navy-900 group-hover:text-electric-600 transition-colors">
+                          {area.name}
+                        </div>
+                        <div className="text-[11px] text-charcoal-500">
+                          {area.distanceFromHq} &bull; {area.typicalResponseTime}
+                        </div>
+                      </div>
+                    </div>
+                    <ArrowRight className="w-3.5 h-3.5 text-charcoal-400 group-hover:text-electric-600 group-hover:translate-x-1 transition-all" />
+                  </Link>
+                </li>
               ))}
+            </ul>
+
+            <div className="text-center mt-8">
+              <Link
+                to="/areas-we-serve"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 hover:text-electric-600 transition-colors"
+              >
+                <span>View all 9 service areas & dispatch corridors</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
           </div>
         </section>
 
       <CallToAction
-        title={`Need ${service.title.toLowerCase()}?`}
-        description={`Call D Best Electrical Service to discuss your ${service.title.toLowerCase()} needs. We will arrange a visit and get the work done right.`}
+        title={service.customCta?.headline || `Need expert ${service.title.toLowerCase()}?`}
+        description={service.customCta?.subheadline || `Call Samuel Ware at D Best Electrical Service (${businessInfo.phoneDisplay}) for upfront pricing, thorough diagnostic testing, and guaranteed code compliance.`}
+        buttonText={service.customCta?.buttonText}
       />
     </>
   );

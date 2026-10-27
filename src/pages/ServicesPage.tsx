@@ -40,20 +40,27 @@ export default function ServicesPage() {
       <section className="section-padding bg-white">
         <div className="container-max max-w-4xl">
           <div className="text-center mb-16">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-electric-50 text-electric-700 border border-electric-200 text-xs font-semibold mb-4">
+              <span>Dispatched from 1102 Dayna Dr, College Park, GA • Master Electrician Samuel Ware</span>
+            </div>
             <h2 className="font-display font-bold text-3xl sm:text-4xl text-navy-900 mb-6 leading-tight">
-              Electrical Services in College Park, GA
+              Residential Electrical Service Hub
             </h2>
-            <p className="text-lg text-charcoal-600 leading-relaxed">
-              Your home's electrical system is complex and critical to your family's safety and comfort. Whether you need a simple outlet repaired, a new ceiling fan installed, or a complete whole-home rewire, D Best Electrical Service provides the expertise and careful workmanship required to do the job right. We don't cut corners, and we don't guess—we diagnose, repair, and install according to the highest safety standards and the National Electrical Code.
+            <p className="text-lg text-charcoal-600 leading-relaxed mb-4">
+              Every home's electrical demands are unique. From diagnostic troubleshooting on intermittent circuit faults to heavy-duty 200-amp service panel replacements, D Best Electrical Service operates as your dedicated technical partner across College Park and South Metro Atlanta.
+            </p>
+            <p className="text-sm text-charcoal-500">
+              Looking for our local contractor overview? Visit our dedicated{' '}
+              <Link to="/electrician-college-park-ga" className="text-electric-600 font-semibold hover:underline">
+                College Park Local Electrician Hub
+              </Link>{' '}
+              for city permit info, emergency response zones, and verified local projects.
             </p>
           </div>
 
           <div className="space-y-16">
             {services.map((service, index) => {
               const Icon = iconMap[service.icon] || Icons.Zap;
-              // Creating a short unique description by taking first two sentences of the overview
-              const descriptionSentences = service.overview.split('.');
-              const shortDescription = (descriptionSentences[0] || '') + '.' + (descriptionSentences[1] ? descriptionSentences[1] + '.' : '');
 
               return (
                 <div key={service.slug} className={`flex flex-col md:flex-row gap-8 ${index % 2 !== 0 ? 'md:flex-row-reverse' : ''} items-center`}>
@@ -69,18 +76,36 @@ export default function ServicesPage() {
                       <div className="w-10 h-10 rounded-lg bg-electric-50 flex items-center justify-center flex-shrink-0">
                         <Icon className="w-5 h-5 text-electric-600" />
                       </div>
-                      <h2 className="font-display font-bold text-2xl text-navy-900">
-                        {service.title}
-                      </h2>
+                      <div>
+                        {service.searchIntent && (
+                          <span className="text-[11px] font-bold text-electric-600 uppercase tracking-wider block">
+                            {service.searchIntent}
+                          </span>
+                        )}
+                        <h2 className="font-display font-bold text-2xl text-navy-900">
+                          {service.title}
+                        </h2>
+                      </div>
                     </div>
-                    <p className="text-base text-charcoal-600 leading-relaxed mb-6">
-                      {shortDescription}
+                    <p className="text-base text-charcoal-600 leading-relaxed mb-4">
+                      {service.shortDescription}
                     </p>
+
+                    {service.technicalStandards && service.technicalStandards.length > 0 && (
+                      <div className="flex flex-wrap gap-2 mb-5">
+                        {service.technicalStandards.slice(0, 2).map((std, sIdx) => (
+                          <span key={sIdx} className="text-[11px] font-medium bg-slate-100 text-charcoal-700 px-2.5 py-1 rounded-md border border-slate-200">
+                            <strong>{std.label}:</strong> {std.detail}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
                     <Link
                       to={`/${service.slug}`}
                       className="inline-flex items-center gap-2 text-electric-600 font-bold hover:text-electric-700 transition-colors group"
                     >
-                      Learn more about {service.shortTitle}
+                      {service.targetAnchorText || `Learn more about ${service.shortTitle}`}
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </Link>
                   </div>

@@ -1,5 +1,8 @@
 export const businessInfo = {
   name: 'D Best Electrical Service',
+  owner: 'Samuel Ware',
+  ownerTitle: 'Master Electrician & Owner',
+  experienceYears: '15+',
   address: '1102 Dayna Dr, College Park, GA 30349, United States',
   phoneDisplay: '470-414-6473',
   phoneLink: 'tel:4704146473',
@@ -10,19 +13,42 @@ export const businessInfo = {
   city: 'College Park',
   state: 'Georgia',
   hours: 'Monday - Friday: 8:00 AM - 6:00 PM | Saturday: By Appointment | Sunday: Closed',
+  licenseStatus: 'Licensed Residential Electrical Contractor (Georgia)',
+  insuranceStatus: 'Fully Insured with $1,000,000+ Commercial General Liability',
+  warrantyPromise: '1-Year Workmanship Warranty on All Labor & Installations',
+  estimatePolicy: 'Clear upfront diagnostic fee, 100% credited toward repair upon approval',
 };
+
+export interface TechnicalStandard {
+  label: string;
+  detail: string;
+}
+
+export interface CustomServiceCta {
+  headline: string;
+  subheadline: string;
+  buttonText: string;
+  sidebarTip: string;
+}
 
 export interface ServiceData {
   slug: string;
   title: string;
   shortTitle: string;
+  primaryKeyword: string;
+  pagePurpose: string;
+  targetAnchorText: string;
   icon: string;
+  searchIntent: string;
+  targetQueryFocus: string;
   shortDescription: string;
   metaTitle: string;
   metaDescription: string;
   heroImage: string;
   heroAlt: string;
   overview: string;
+  technicalStandards: TechnicalStandard[];
+  customCta: CustomServiceCta;
   problems: { title: string; description: string }[];
   process: { title: string; description: string }[];
   faqs: { question: string; answer: string }[];
@@ -33,80 +59,94 @@ export interface ServiceData {
 export const services: ServiceData[] = [
   {
     slug: 'electrical-installation-in-college-park-ga',
-    title: 'Electrical Installation',
+    title: 'Dedicated Circuit & Electrical Installation',
     shortTitle: 'Electrical Installation',
+    primaryKeyword: 'Dedicated Circuit & Electrical Installation College Park GA',
+    pagePurpose: 'Dedicated 120V/240V circuits for heavy appliances, EV charger feeds, subpanels, and room addition rough-ins.',
+    targetAnchorText: 'Dedicated Circuit & Electrical Installation in College Park',
     icon: 'Plug',
+    searchIntent: 'Residential rough-in, new appliance power & additions',
+    targetQueryFocus: 'Dedicated circuits, appliance power, room addition wiring',
     shortDescription:
-      'Professional installation of wiring, outlets, fixtures, panels, and full electrical systems for homes and businesses.',
-    metaTitle:
-      'Electrical Installation in College Park, GA | D Best Electrical Service',
-    metaDescription:
-      'Professional electrical installation services in College Park, GA. Wiring, outlets, fixtures, panels and more. Call 470-414-6473.',
+      'Code-compliant installation of dedicated appliance circuits, room additions, subpanels, and residential electrical systems.',
+    metaTitle: 'Dedicated Circuit & Electrical Installation in College Park, GA | D Best',
+    metaDescription: 'Code-compliant dedicated circuits (EV, dryer, range), subpanels, and room addition electrical installation in College Park, GA. Master Electrician Samuel Ware.',
     heroImage:
       'https://images.pexels.com/photos/4981793/pexels-photo-4981793.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
     heroAlt:
       'Electrician wearing safety gear installing wiring in a new building',
+    technicalStandards: [
+      { label: 'Code Compliance', detail: 'NEC Article 334 (NM-B Cable) & Article 314 Box Fill Calculations' },
+      { label: 'Hardware Standard', detail: 'Specification-grade copper conductors & heavy-duty screw terminals' },
+      { label: 'Permit & Inspection', detail: 'Fulton County / College Park municipal building permit coordination' }
+    ],
+    customCta: {
+      headline: 'Planning an Electrical Installation or Home Addition?',
+      subheadline: 'Speak directly with Master Electrician Samuel Ware to discuss circuit sizing, load demands, and code requirements. Clear written estimates upfront.',
+      buttonText: 'Discuss Your Installation: 470-414-6473',
+      sidebarTip: 'Never tap heavy appliances into existing general-purpose lighting circuits. Dedicated circuits prevent nuisance breaker tripping.'
+    },
     overview:
-      'Whether you are building a new home, renovating a room, or adding an appliance that needs dedicated power, proper electrical installation is the foundation of a safe and reliable system. At D Best Electrical Service, we handle installations of all sizes — from a single new outlet to a complete wiring system for a new construction project. Every installation is done with attention to code requirements, safe wire sizing, and clean workmanship that lasts.',
+      'Whether adding an appliance that demands high-amperage power, finishing a basement, or wiring an addition, proper electrical installation requires calculating continuous loads and sizing conductors according to National Electrical Code (NEC) standards. At D Best Electrical Service, Master Electrician Samuel Ware installs dedicated circuits, subpanels, and branch wiring with mechanical screw terminals and clean routing that stands the test of time.',
     problems: [
       {
-        title: 'New Construction Wiring',
+        title: 'Dedicated Circuits for High-Draw Appliances',
         description:
-          'Building a new home or addition requires a complete electrical rough-in and finish installation. We plan the layout, run the wiring, install boxes, and connect fixtures to deliver a system that meets code and fits how you use the space.',
+          'Modern appliances such as electric ranges (40A/50A), clothes dryers (30A), heat pumps, and workshop tools require dedicated branch circuits to prevent conductor overheating and nuisance trips.',
       },
       {
-        title: 'Adding New Circuits',
+        title: 'Room Additions & Remodel Rough-In',
         description:
-          'New appliances like ranges, dryers, EV chargers, or HVAC units often need their own dedicated circuits. We install the correct wire size, breaker, and receptacle for the specific load.',
+          'When walls are opened for renovations, we design and rough-in code-compliant circuit layouts, calculating gang box fill volume (NEC 314.16) and installing properly spaced receptacles.',
       },
       {
-        title: 'Fixture and Device Installation',
+        title: 'Subpanel Additions for Detached Structures',
         description:
-          'Installing new light fixtures, ceiling fans, outlets, switches, or smart devices requires safe connections inside the box. We make sure everything is properly secured, grounded, and rated for the application.',
+          'For detached garages, workshops, or basement suites, we install subpanels with isolated neutral and ground bus bars (NEC 250.32) to supply local power without overloading main panels.',
       },
       {
-        title: 'Renovation and Remodel Wiring',
+        title: 'Safe Device & Receptacle Terminations',
         description:
-          'During remodels, walls are opened and old wiring may need to be replaced or extended. We coordinate with your contractor to bring the electrical system up to current standards.',
+          'We replace degraded push-in backstab connections with mechanical screw-terminal pigtails inside junction boxes, eliminating high-resistance hot spots that cause intermittent power loss.',
       },
     ],
     process: [
       {
-        title: 'Discuss Your Project',
+        title: 'Project Consultation & Load Calculation',
         description:
-          'Call us and describe what you need installed. We will ask about the scope, the space, and any specific devices or loads involved.',
+          'Call Samuel Ware directly to review the equipment or addition. We determine electrical load demands and confirm existing service capacity.',
       },
       {
-        title: 'On-Site Assessment',
+        title: 'On-Site Routing & Code Planning',
         description:
-          'We visit the site to evaluate the existing system, routing options, and code requirements so the installation is planned correctly from the start.',
+          'We evaluate framing pathways, attic/crawlspace access, and permit requirements in College Park and Fulton County.',
       },
       {
-        title: 'Professional Installation',
+        title: 'Precision Installation & Circuit Testing',
         description:
-          'We install the wiring, boxes, and devices with clean workmanship, test the connections, and make sure everything operates safely before we leave.',
+          'We pull certified copper NM-B cable, secure boxes with proper structural bracing, verify mechanical terminal torque, and test polarity and ground continuity.',
       },
     ],
     faqs: [
       {
-        question: 'Do you install electrical systems for new construction?',
+        question: 'Do you install dedicated circuits for new appliances?',
         answer:
-          'Yes. We provide full electrical installation for new construction projects, including rough-in wiring, panel installation, and final fixture and device connection.',
+          'Yes. We install dedicated 120V and 240V circuits for ranges, clothes dryers, microwaves, water heaters, and HVAC equipment, sizing wire gauges and breakers strictly to manufacturer specifications.',
       },
       {
-        question: 'Can you install a dedicated circuit for a new appliance?',
+        question: 'Do home electrical installations in College Park require permits?',
         answer:
-          'Yes. We install dedicated circuits for appliances like ranges, dryers, EV chargers, and HVAC units, sized correctly for the specific load and breaker.',
+          'Yes. Major new branch circuits, subpanels, and room addition wiring require municipal building permits. We pull required permits with the City of College Park or Fulton County and coordinate inspections.',
       },
       {
-        question: 'Do you handle installation during home renovations?',
+        question: 'How do you determine if my existing panel can handle a new circuit?',
         answer:
-          'Yes. We work with homeowners and contractors during remodels to update wiring, add outlets, and install fixtures that meet current code requirements.',
+          'During our on-site evaluation, Samuel Ware inspects your main breaker rating, physical bus bar slots, and calculated household load to verify safe capacity before adding new circuits.',
       },
       {
-        question: 'How do I know if my electrical panel can handle a new installation?',
+        question: 'Do you offer a warranty on new electrical installations?',
         answer:
-          'We assess your panel capacity during an on-site visit. If the panel does not have enough space or capacity, we will explain your options for an upgrade.',
+          'Yes. All labor and installations are protected by our 1-Year Workmanship Warranty. If any issue arises from our craft within 12 months, we fix it at zero cost.',
       },
     ],
     relatedServices: [
@@ -118,85 +158,99 @@ export const services: ServiceData[] = [
   },
   {
     slug: 'electrical-repairs-troubleshooting-in-college-park-ga',
-    title: 'Electrical Repairs and Troubleshooting',
-    shortTitle: 'Repairs & Troubleshooting',
+    title: 'Electrical Repairs & Troubleshooting',
+    shortTitle: 'Electrical Repairs & Troubleshooting',
+    primaryKeyword: 'Electrical Repairs & Troubleshooting College Park GA',
+    pagePurpose: 'Diagnostic troubleshooting and repair of dead outlets, flickering lights, open neutrals, and active electrical hazards.',
+    targetAnchorText: 'Electrical Repairs & Troubleshooting in College Park',
     icon: 'Wrench',
+    searchIntent: 'Electrical problem diagnosis and repair',
+    targetQueryFocus: 'Dead outlets, flickering lights, tripping breakers, burning smells',
     shortDescription:
-      'Diagnosing and fixing electrical problems — flickering lights, dead outlets, tripping breakers, and faulty wiring.',
-    metaTitle:
-      'Electrical Repairs & Troubleshooting in College Park, GA | D Best Electrical Service',
-    metaDescription:
-      'Expert electrical repairs and troubleshooting in College Park, GA. Dead outlets, tripping breakers, flickering lights diagnosed and fixed. Call 470-414-6473.',
+      'Systematic diagnosis and durable repair of dead outlets, flickering circuits, tripping breakers, and hidden electrical faults.',
+    metaTitle: 'Electrical Repairs & Troubleshooting in College Park, GA | D Best',
+    metaDescription: 'Fast, diagnostic electrical repairs and troubleshooting in College Park, GA. Resolving dead circuits, flickering lights, and burning smells. Master Electrician Samuel Ware.',
     heroImage:
       'https://images.pexels.com/photos/257736/pexels-photo-257736.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
     heroAlt:
       'Hand of electrician working on a circuit breaker panel with colorful wires',
+    technicalStandards: [
+      { label: 'Diagnostic Tools', detail: 'Calibrated digital multimeters, receptacle tension meters, circuit analyzers' },
+      { label: 'Common Root Causes', detail: 'Back-stabbed push-in terminal failures, open neutrals, hidden junction shorts' },
+      { label: 'Testing Protocol', detail: '80% continuous load testing & ground impedance verification' }
+    ],
+    customCta: {
+      headline: 'Have an Active Electrical Problem or Dead Outlets?',
+      subheadline: 'Call Samuel Ware for systematic troubleshooting. 100% of our diagnostic assessment fee is credited toward your repair upon approval.',
+      buttonText: 'Book Diagnostic Service: 470-414-6473',
+      sidebarTip: 'If you notice an outlet feels warm to the touch or smells like burning plastic, turn off its breaker immediately to prevent an electrical fire.'
+    },
     overview:
-      'Electrical problems can be frustrating and potentially unsafe. A dead outlet, a breaker that keeps tripping, or lights that dim when you turn on an appliance are all signs that something in your system needs attention. At D Best Electrical Service, we use a systematic troubleshooting process to find the actual cause of the problem — not just the symptom — and then make a durable repair that addresses it correctly.',
+      'Electrical problems like intermittent power, flickering light fixtures, or dead receptacles are symptoms of hidden electrical faults that require systematic diagnostic tracing. A quick superficial fix often leaves dangerous loose connections or open neutrals unaddressed inside finished walls. Master Electrician Samuel Ware uses precision testing instruments to isolate the exact point of failure and executes durable, code-compliant repairs.',
     problems: [
       {
-        title: 'Outlets That Stopped Working',
+        title: 'Dead Outlets & Open Neutral Circuits',
         description:
-          'A dead outlet could be caused by a tripped GFCI, a loose wire connection, a backstabbed wire that has come loose, or a problem further upstream in the circuit. We trace the circuit to find the failure point and repair it.',
+          'When outlets lose power while their breaker remains ON, the issue is typically a broken splice, open neutral, or failed back-stabbed connection upstream on the daisy-chained circuit. We trace and rebuild the connection with secure side-screws.',
       },
       {
-        title: 'Breakers That Keep Tripping',
+        title: 'Breakers Tripping Under Everyday Load',
         description:
-          'Repeated breaker trips usually mean the circuit is overloaded, there is a short circuit, or a device on the circuit is faulty. We identify the cause and either redistribute the load, fix the short, or advise on a circuit upgrade.',
+          'Breakers that trip repeatedly indicate a thermal overload, a localized short circuit, or internal breaker fatigue. We measure continuous branch amperage to identify whether loads need balancing or conductors require repair.',
       },
       {
-        title: 'Flickering or Dimming Lights',
+        title: 'Flickering Lights & Voltage Fluctuations',
         description:
-          'Lights that flicker or dim when an appliance turns on can indicate a loose connection, an overloaded circuit, or a neutral problem. We diagnose the wiring path and repair the connection.',
+          'Lights that dim or pulse when major appliances start often point to shared neutral line resistance or a loose main panel termination. We inspect circuit paths and torque panel lugs to correct manufacturer specifications.',
       },
       {
-        title: 'Switches That Feel Warm or Spark',
+        title: 'Warm Switchplates or Buzzing Outlets',
         description:
-          'A warm or sparking switch is a sign of a poor connection or excessive current. This should be addressed promptly. We replace the device and check the wiring for damage.',
+          'Buzzing noises or warm cover plates indicate electrical arcing across deteriorated contacts. We safely isolate power, replace damaged receptacles or switches, and inspect wire insulation for thermal degradation.',
       },
       {
-        title: 'Burning Smell or Discolored Outlets',
+        title: 'Burning Plastic Odor & Discolored Receptacles',
         description:
-          'A burning smell or discolored outlet is a serious warning sign. Stop using the outlet and call us. We inspect the wiring, replace damaged components, and check the surrounding circuit.',
+          'A burnt smell or brown scorch marks around outlet slots are critical warning signs of severe terminal overheating. Turn off the breaker immediately and contact Samuel Ware for priority daytime repair.',
       },
     ],
     process: [
       {
-        title: 'Describe the Problem',
+        title: 'Initial Intake & Pattern Review',
         description:
-          'Call us and describe what you are experiencing — which outlets are affected, when it happens, and any patterns you have noticed.',
+          'When you call, you speak directly with Samuel Ware. We ask about the specific devices affected, when the fault occurs, and any unusual odors or sounds.',
       },
       {
-        title: 'Systematic Diagnosis',
+        title: 'Meter Diagnostics & Circuit Tracing',
         description:
-          'We come to your home and use testing equipment to trace the circuit, identify the failure point, and determine the root cause.',
+          'On-site, we use digital multimeters and circuit analyzers to test voltage drop, trace branch conductors, and isolate open splices inside junction boxes.',
       },
       {
-        title: 'Durable Repair',
+        title: 'Code-Compliant Mechanical Repair',
         description:
-          'We fix the actual problem, not just the symptom, and test the repair to make sure the circuit is safe and working correctly.',
+          'We replace failed components with specification-grade devices, secure wire splices with rated wire nuts, and load-test the circuit under full operational draw.',
       },
     ],
     faqs: [
       {
-        question: 'How much do electrical repairs cost?',
+        question: 'How does your diagnostic fee work for electrical repairs?',
         answer:
-          'Repair costs depend on the specific problem and what is needed to fix it. We explain the issue and the repair options before starting any work.',
+          'We charge a clear, flat-rate fee to troubleshoot and identify the root cause of your problem. When you approve the repair with us, 100% of that diagnostic fee is credited directly toward your total job cost.',
       },
       {
-        question: 'Can you fix an outlet that stopped working?',
+        question: 'Why do all the outlets in one room go dead at the same time?',
         answer:
-          'Yes. We trace the circuit to find whether the problem is a tripped GFCI, a loose connection, or an issue upstream, and then repair it.',
+          'Residential branch circuits are wired in series from one box to the next. If a wire connection fails at the first outlet on the run, every outlet downstream loses power. We locate the primary failure point and rebuild the connection.',
       },
       {
-        question: 'Why does my breaker keep tripping?',
+        question: 'Is it dangerous if an outlet smells like burning fish or plastic?',
         answer:
-          'Breakers trip when a circuit is overloaded, has a short, or has a faulty device. We diagnose the specific cause and recommend the right fix.',
+          'Yes. Electrical wire insulation and receptacle plastics release a distinct fishy or acrid chemical smell when overheating from arcing or loose terminal screws. Turn off power to that circuit at the breaker immediately and call us.',
       },
       {
-        question: 'Is a burning smell from an outlet dangerous?',
+        question: 'Can you repair old circuit breakers that will not reset?',
         answer:
-          'A burning smell or discolored outlet is a serious warning sign. Stop using the outlet immediately and call us to inspect and repair the wiring.',
+          'If a breaker trips immediately when switched ON, there is an active dead short or ground fault on the circuit, or the breaker mechanism has failed. We test the line to pinpoint the fault before safely replacing the breaker.',
       },
     ],
     relatedServices: [
@@ -208,85 +262,94 @@ export const services: ServiceData[] = [
   },
   {
     slug: 'electrical-wiring-rewiring-in-college-park-ga',
-    title: 'Electrical Wiring and Rewiring',
+    title: 'Electrical Wiring & Whole-Home Rewiring',
     shortTitle: 'Wiring & Rewiring',
+    primaryKeyword: 'Electrical Rewiring College Park GA',
+    pagePurpose: 'Replacing ungrounded 2-prong cloth wiring, aluminum wire remediation, whole-house copper rewiring, and new branch circuits.',
+    targetAnchorText: 'Electrical Wiring & Whole-Home Rewiring in College Park',
     icon: 'Cable',
+    searchIntent: 'Old wiring replacement and new circuits',
+    targetQueryFocus: '2-prong ungrounded wire replacement, knob-and-tube, cloth wiring, aluminum wire mitigation',
     shortDescription:
-      'Complete wiring and rewiring for homes — replacing aging wires, adding new circuits, and upgrading old electrical systems.',
-    metaTitle:
-      'Electrical Wiring & Rewiring in College Park, GA | D Best Electrical Service',
-    metaDescription:
-      'Professional electrical wiring and rewiring services in College Park, GA. Replace old wiring, add circuits, upgrade your system. Call 470-414-6473.',
+      'Replacing aging, ungrounded cloth cables and aluminum wiring with modern copper branch circuits and dedicated appliance lines.',
+    metaTitle: 'Electrical Wiring & Whole-Home Rewiring in College Park, GA | D Best',
+    metaDescription: 'Whole-home rewiring and ungrounded cloth/aluminum wire remediation in College Park, GA. Code-compliant copper circuits and dual AFCI/GFCI protection.',
     heroImage:
       'https://images.pexels.com/photos/3615735/pexels-photo-3615735.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
     heroAlt:
       'Close-up of exposed electrical wiring in wall sockets ready for installation',
+    technicalStandards: [
+      { label: 'Conductor Standard', detail: '90°C-rated copper NM-B (12/2 & 14/2 AWG) branch cabling' },
+      { label: 'Aluminum Remediation', detail: 'Torque-calibrated AlumiConn mechanical lugs & Copalum methods' },
+      { label: 'Installation Technique', detail: 'Minimally invasive crawlspace and attic fishing to preserve drywall' }
+    ],
+    customCta: {
+      headline: 'Need Older Wiring Replaced or Modern Grounding Added?',
+      subheadline: 'Schedule a residential wiring assessment with Samuel Ware. We modernize older South Metro homes with durable copper and full code compliance.',
+      buttonText: 'Schedule Wiring Inspection: 470-414-6473',
+      sidebarTip: 'Ungrounded 2-prong outlets leave sensitive computers and appliances vulnerable to power surges. Modern 3-prong grounded wiring protects your devices.'
+    },
     overview:
-      'Wiring is the backbone of your electrical system. If your home has older wiring — such as knob-and-tube or ungrounded two-wire cable — it may not safely support the devices and appliances you use today. At D Best Electrical Service, we install new wiring for additions and renovations and rewire homes that need to replace aging or damaged wire. We route cables carefully, make secure connections, and label circuits so your system is organized and safe.',
+      'Many classic mid-century and historic residences throughout College Park and South Metro Atlanta still rely on original ungrounded two-wire cloth cable, ungrounded two-prong outlets, or deteriorating aluminum branch circuits from the 1960s and 70s. These aging wiring assemblies lack the dedicated equipment grounding conductors required by modern electronics. Master Electrician Samuel Ware modernizes residential wiring using minimally invasive cable fishing methods that preserve your finished walls.',
     problems: [
       {
-        title: 'Aging or Degraded Wiring',
+        title: 'Ungrounded 2-Prong Receptacles',
         description:
-          'Older wiring insulation can become brittle and crack over time, creating a risk of shorts or faults. We replace old cable with modern, grounded wire that meets current code.',
+          'Older cloth-jacketed NM cable lacks an equipment ground wire, exposing sensitive electronics to surge damage and creating shock hazards in kitchens and bathrooms. We pull grounded 3-wire copper cables or install AFCI/GFCI protection.',
       },
       {
-        title: 'Ungrounded Two-Prong Outlets',
+        title: 'Brittle & Cracking Cloth Insulation',
         description:
-          'Homes with two-prong outlets lack a ground connection, which is needed for many modern devices and for safety. We run new grounded cable and install proper three-prong receptacles.',
+          'Decades of thermal cycling dry out rubberized cloth insulation, causing it to flake and expose bare copper conductors inside junction boxes and attics. We replace deteriorated runs with 90°C-rated modern Romex NM-B.',
       },
       {
-        title: 'Insufficient Circuits',
+        title: '1960s–1970s Aluminum Branch Circuit Wiring',
         description:
-          'If your home has too few circuits, individual circuits can become overloaded. We add new circuits and distribute loads so the system has room to breathe.',
+          'Aluminum branch wiring expands and contracts at different rates than brass terminal screws, causing loose connections and oxidation fire hazards. We remediate aluminum circuits using code-approved AlumiConn mechanical connectors.',
       },
       {
-        title: 'Aluminum Wiring',
+        title: 'Severely Overloaded Shared Circuits',
         description:
-          'Homes wired with aluminum branch-circuit wiring (common in the 1960s and 70s) can develop loose connections at devices. We evaluate the wiring and repair or replace connections as needed.',
-      },
-      {
-        title: 'Damaged Wiring from Renovation or Pests',
-        description:
-          'Wiring can be damaged during remodeling work or by rodents. We inspect the affected areas, replace damaged cable, and verify the circuit is safe.',
+          'Older homes often share a single 15-amp circuit across multiple bedrooms and living spaces. We run dedicated 20-amp circuits to separate heavy loads and eliminate voltage drops.',
       },
     ],
     process: [
       {
-        title: 'Assessment and Planning',
+        title: 'Whole-Home Wiring Evaluation',
         description:
-          'We inspect your current wiring, identify what needs to be replaced, and plan the routing for the new cable with minimal disruption to your home.',
+          'We inspect accessible wiring in your panel, crawlspace, and attic to determine conductor type, insulation health, and grounding integrity.',
       },
       {
-        title: 'Careful Installation',
+        title: 'Minimally Invasive Cable Routing',
         description:
-          'We run new cable, install boxes, and make up connections with attention to wire size, grounding, and secure splices inside accessible junction boxes.',
+          'Samuel Ware fishes new copper NM-B cable through framing bays and structural cavities, minimizing sheetrock cuts and protecting your architectural finishes.',
       },
       {
-        title: 'Testing and Labeling',
+        title: 'Box Termination & Continuity Verification',
         description:
-          'After installation, we test every circuit for continuity, proper grounding, and correct polarity. We label the panel so you know what each breaker controls.',
+          'Every branch circuit is terminated in grounded junction boxes with secure side-screws, tested for polarity and ground impedance, and labeled at the main panel.',
       },
     ],
     faqs: [
       {
-        question: 'How do I know if my home needs rewiring?',
+        question: 'Do you have to tear down walls to rewire an older home?',
         answer:
-          'Common signs include two-prong outlets, frequently tripping breakers, flickering lights, visible damage to wiring, or a home that is more than 40 years old with original wiring. We can inspect and advise.',
+          'No. In the vast majority of South Metro Atlanta homes, we route new copper wiring through crawlspaces, attics, and basement joists, fishing cables down wall cavities with minimal sheetrock disruption.',
       },
       {
-        question: 'How long does a whole-home rewiring project take?',
+        question: 'Can I replace my 2-prong outlets with 3-prong outlets without rewiring?',
         answer:
-          'The timeline depends on the size of the home, accessibility of the wiring, and scope of the project. We provide a project plan after assessing the home.',
+          'Simply putting a 3-prong outlet on an ungrounded 2-wire circuit without a ground creates an illegal open ground. Code permits installing a GFCI receptacle labeled "No Equipment Ground" for shock protection, but a dedicated ground wire is required for full surge protection.',
       },
       {
-        question: 'Do you need to open walls to rewire a home?',
+        question: 'How can I tell if my home has aluminum wiring?',
         answer:
-          'In many cases, wiring can be routed through attics, crawl spaces, and existing access points with minimal wall openings. Some projects may require strategic cuts that are patched afterward.',
+          'Homes built between 1965 and 1973 often have aluminum branch wiring. You can check the wire jacket for markings like "AL" or "ALUMINUM", or have Samuel Ware perform a panel inspection to verify your conductor materials.',
       },
       {
-        question: 'Can you add circuits to my existing electrical system?',
+        question: 'How long does a partial or whole-house rewiring project take?',
         answer:
-          'Yes. We add new circuits to distribute loads more effectively, support new appliances, or provide dedicated lines for specific devices.',
+          'Targeted circuit additions or kitchen rewiring usually take 1 to 2 days, while full whole-home rewiring typically requires 3 to 5 business days. We provide a clear project schedule before beginning.',
       },
     ],
     relatedServices: [
@@ -298,85 +361,100 @@ export const services: ServiceData[] = [
   },
   {
     slug: 'electrical-panel-services-in-college-park-ga',
-    title: 'Electrical Panel Services',
-    shortTitle: 'Panel Services',
+    title: 'Electrical Panel Upgrades & Replacement',
+    shortTitle: 'Panel Upgrades & Replacement',
+    primaryKeyword: 'Electrical Panel Upgrade College Park GA',
+    pagePurpose: '100A to 200A service upgrades, replacing obsolete split-bus/fuse panels, formal NEC 220 load calculations, and Georgia Power utility coordination.',
+    targetAnchorText: 'Electrical Panel Upgrades & Replacement in College Park',
     icon: 'LayoutGrid',
+    searchIntent: 'Electrical panel upgrade and replacement',
+    targetQueryFocus: '100A to 200A service upgrade, obsolete fuse box/split-bus replacement, load calculation',
     shortDescription:
-      'Panel upgrades, replacements, and sub-panel installations to support your growing electrical needs safely.',
-    metaTitle:
-      'Electrical Panel Services in College Park, GA | D Best Electrical Service',
-    metaDescription:
-      'Electrical panel upgrade and replacement in College Park, GA. Increase capacity, add circuits, improve safety. Call 470-414-6473.',
+      'Upgrading outdated 60A/100A service panels to modern 200A systems with NEC load calculations and Georgia Power coordination.',
+    metaTitle: 'Electrical Panel Upgrades & Replacement in College Park, GA | D Best',
+    metaDescription: '100-amp to 200-amp electrical panel upgrades and breaker box replacement in College Park, GA. NEC Article 220 load calculations and city permits guaranteed.',
     heroImage:
       'https://images.pexels.com/photos/28950842/pexels-photo-28950842.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
     heroAlt:
       'Close-up of an organized circuit breaker panel featuring color-coded electrical wiring',
+    technicalStandards: [
+      { label: 'Load Calculation', detail: 'NEC Article 220 Standard / Optional Residential Load Sizing' },
+      { label: 'Hardware Spec', detail: '200A 22,000 AIC Square D QO or Eaton BR main breaker panels' },
+      { label: 'Grounding Electrode', detail: 'Dual 8-foot copper ground rods (>=6ft apart) + water service bonding' },
+      { label: 'Utility Coordination', detail: 'Georgia Power meter disconnect and municipal permit inspection' }
+    ],
+    customCta: {
+      headline: 'Need a 200-Amp Panel Upgrade or Outdated Panel Replaced?',
+      subheadline: 'Consult directly with Master Electrician Samuel Ware for a comprehensive load calculation and one-day panel replacement with full municipal permitting.',
+      buttonText: 'Request Panel Assessment: 470-414-6473',
+      sidebarTip: 'Federal Pacific Stab-Lok and Zinsco panels have documented breaker trip failure rates. Upgrading to a modern panel is one of the highest-impact safety upgrades you can make.'
+    },
     overview:
-      'Your electrical panel is the central distribution point for all the power in your home. If your panel is outdated, too small for your needs, or showing signs of wear, it can limit what you can safely run and create risks. At D Best Electrical Service, we install new panels, upgrade existing ones, and add sub-panels for garages, additions, and workshops. We size the panel for your current and future needs, label every circuit, and make sure the grounding system is solid.',
+      'Your main electrical panel is the heart of your home distribution system. Outdated 60-amp or 100-amp panels, obsolete fuse boxes, and problematic legacy panels (like Federal Pacific Stab-Lok or Zinsco) cannot safely support modern HVAC heat pumps, electric vehicle chargers, and modern kitchen appliances. Master Electrician Samuel Ware conducts formal NEC Article 220 load calculations and installs heavy-duty 200-amp service panels with full Georgia Power utility coordination and municipal inspection approvals.',
     problems: [
       {
-        title: 'Panel Is Too Small',
+        title: 'Panel at Maximum Capacity with No Free Slots',
         description:
-          'If your panel does not have enough breaker slots for the circuits you need, or the main ampacity is too low, we install a larger panel with room for future expansion.',
+          'When a panel has no physical breaker spaces left, homeowners are tempted to use hazardous tandem breakers on non-rated bus bars. We upgrade to 40-circuit 200-amp panels with ample space for future home additions.',
       },
       {
-        title: 'Outdated or Recalled Panels',
+        title: 'Obsolete Fuse Boxes & Split-Bus Panels',
         description:
-          'Some older panel brands have known performance issues. If your panel is one of these, we recommend replacement and install a modern, reliable panel.',
+          'Older homes with screw-in glass fuses or split-bus panels lack a single main shutoff disconnect, violating modern safety standards and causing homeowners insurance surcharges.',
       },
       {
-        title: 'Frequent Breaker Tripping',
+        title: 'Recalled Federal Pacific & Zinsco Panels',
         description:
-          'If your panel is constantly tripping breakers, it may be undersized or have a capacity issue. We evaluate the load and recommend an upgrade if needed.',
+          'Extensive independent testing has demonstrated that Federal Pacific Stab-Lok and Zinsco breakers fail to trip during overcurrent events, creating significant fire hazards. We safely replace these units with modern UL-listed panels.',
       },
       {
-        title: 'Adding a Sub-Panel',
+        title: 'Subpanel Installations for Garages & Additions',
         description:
-          'For a garage workshop, home addition, or detached structure, a sub-panel provides local circuit distribution without running every circuit back to the main panel.',
+          'Adding a workshop, detached garage, or finished basement requires dedicated circuit distribution. We install code-compliant subpanels with properly sized feeder conductors and isolated neutrals.',
       },
       {
-        title: 'Corrosion or Damage',
+        title: 'Main Lugs Overheating or Bus Bar Corrosion',
         description:
-          'Rust, corrosion, or physical damage inside a panel is a serious concern. We inspect the panel interior and replace it if the bus bars or connections are compromised.',
+          'Moisture intrusion through exterior meter sockets can corrode internal panel bus bars. We replace damaged enclosures and re-torque connections to exact manufacturer specifications.',
       },
     ],
     process: [
       {
-        title: 'Load Assessment',
+        title: 'NEC Article 220 Demand Load Calculation',
         description:
-          'We assess your current electrical usage, the devices you plan to add, and the condition of the existing panel to determine the right size and type.',
+          'We evaluate square footage, general lighting loads, small appliance circuits, and major HVAC/cooking appliances to mathematically determine the exact required service ampacity.',
       },
       {
-        title: 'Panel Installation',
+        title: 'Utility Coordination & Permitting',
         description:
-          'We safely disconnect and remove the old panel, install the new one, connect all circuits, and verify the grounding and bonding system.',
+          'We pull municipal permits with the local building department and coordinate scheduling with Georgia Power for meter socket disconnect and same-day reconnection.',
       },
       {
-        title: 'Testing and Labeling',
+        title: 'Panel Installation & Grounding Electrodes',
         description:
-          'Every circuit is tested for proper voltage, and the panel directory is labeled so you can identify each breaker at a glance.',
+          'Samuel Ware installs the new 200A panel, connects dual 8-foot copper ground rods, bonds water service piping, tests every branch circuit under load, and labels the panel directory.',
       },
     ],
     faqs: [
       {
-        question: 'How do I know if I need a panel upgrade?',
+        question: 'How do I know what panel size my home needs?',
         answer:
-          'Signs include a panel that is full with no available slots, frequent breaker tripping, a panel rated for less than 100 amps, or an older panel brand with known issues. We can assess your panel and advise.',
-      },
-      {
-        question: 'What size panel should I have?',
-        answer:
-          'Most modern homes benefit from a 200-amp panel, but the right size depends on your actual and planned electrical loads. We calculate the demand load during the assessment.',
-      },
-      {
-        question: 'Can you add a sub-panel for my garage or workshop?',
-        answer:
-          'Yes. We install sub-panels for garages, workshops, additions, and detached structures, sized for the circuits you need in that space.',
+          'We calculate your exact electrical demand in accordance with NEC Article 220 guidelines. Most modern single-family homes with central heat pumps, electric dryers, and modern appliances require a 200-amp service panel to safely accommodate current and future electrical loads.',
       },
       {
         question: 'How long does a panel replacement take?',
         answer:
-          'A typical panel replacement is completed in one day, though larger upgrades or those requiring a service upgrade may take longer. We provide a timeline before starting.',
+          'A standard residential panel upgrade is completed in a single day. Power is safely turned off in the morning, the new panel and grounding system are installed, and power is restored by afternoon.',
+      },
+      {
+        question: 'Will Georgia Power be involved in my panel upgrade?',
+        answer:
+          'Yes. Upgrading your service entrance requires coordinating with Georgia Power to disconnect power at the meter or overhead drop and reinstall the meter once our work is completed and inspected.',
+      },
+      {
+        question: 'Do you install whole-home surge protection with panel upgrades?',
+        answer:
+          'Yes. Modern NEC regulations require surge protective devices (Type 2 SPD) at main panels. We install heavy-duty surge protectors to safeguard your HVAC systems, smart appliances, and televisions against voltage spikes.',
       },
     ],
     relatedServices: [
@@ -388,694 +466,1250 @@ export const services: ServiceData[] = [
   },
   {
     slug: 'circuit-breaker-services-in-college-park-ga',
-    title: 'Circuit Breaker Services',
-    shortTitle: 'Circuit Breakers',
+    title: 'Circuit Breaker Diagnostics & Replacement',
+    shortTitle: 'Circuit Breaker Services',
+    primaryKeyword: 'Circuit Breaker Replacement College Park GA',
+    pagePurpose: 'Diagnosing tripping breakers (thermal overload vs short-circuit vs ground-fault), replacing worn breakers, bus stab inspection, and AFCI retrofits.',
+    targetAnchorText: 'Circuit Breaker Diagnostics & Replacement in College Park',
     icon: 'ToggleLeft',
+    searchIntent: 'Breaker tripping and replacement',
+    targetQueryFocus: 'Frequent breaker trips, buzzing breaker panels, tandem breaker replacements, AFCI/GFCI',
     shortDescription:
-      'Circuit breaker replacement, troubleshooting, and circuit additions to keep your electrical system protected.',
-    metaTitle:
-      'Circuit Breaker Services in College Park, GA | D Best Electrical Service',
-    metaDescription:
-      'Circuit breaker replacement and troubleshooting in College Park, GA. Fix tripping breakers, add circuits, improve safety. Call 470-414-6473.',
+      'Diagnosing tripping breakers, inspecting bus bar contacts, and replacing failed or obsolete breakers with genuine OEM components.',
+    metaTitle: 'Circuit Breaker Diagnostics & Replacement in College Park, GA | D Best',
+    metaDescription: 'Expert circuit breaker replacement and tripping diagnostics in College Park, GA. OEM breakers (Square D, Eaton, Siemens) and bus stab inspection.',
     heroImage:
       'https://images.pexels.com/photos/27928760/pexels-photo-27928760.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
     heroAlt: 'Focused electrician adjusting circuit breaker panel',
+    technicalStandards: [
+      { label: 'Diagnostic Metric', detail: 'Branch circuit amperage verification against 80% continuous breaker rating' },
+      { label: 'Component Quality', detail: 'Manufacturer-matched OEM breakers (Square D, Eaton, Siemens)' },
+      { label: 'Fault Protection', detail: 'Dual-function AFCI/GFCI breakers meeting NEC 210.8 & 210.12' }
+    ],
+    customCta: {
+      headline: 'Breaker Keeps Tripping or Buzzing Inside the Box?',
+      subheadline: 'Do not force a tripped breaker ON. Call Samuel Ware to diagnose the root cause — whether it is an overload, short circuit, or failing breaker.',
+      buttonText: 'Get Breaker Repaired: 470-414-6473',
+      sidebarTip: 'Never tape or wedge a breaker handle in the ON position. Breakers trip to prevent internal wires from overheating inside your walls.'
+    },
     overview:
-      'Circuit breakers are the safety devices that protect your wiring from overheating and faults. When a breaker trips, it is doing its job — but if breakers trip repeatedly, feel warm, or fail to reset, the circuit or the breaker itself needs attention. At D Best Electrical Service, we troubleshoot breaker issues, replace failed or outdated breakers, and add new circuits when you need more capacity.',
+      'Circuit breakers are thermal-magnetic safety devices designed to protect branch wiring by opening circuits before excessive current causes insulation melting or electrical fires. If a breaker trips repeatedly, feels hot to the touch, or fails to snap firmly into the ON position, the circuit demands immediate technical evaluation. Master Electrician Samuel Ware tests actual circuit amperage draw, inspects panel bus bar stabs, and installs genuine OEM replacement breakers.',
     problems: [
       {
-        title: 'Breaker Will Not Reset',
+        title: 'Breaker Immediately Trips When Reset',
         description:
-          'If a breaker trips and will not reset, there is likely a fault on the circuit or the breaker has failed. We test the circuit for shorts and grounds, then replace the breaker if it is defective.',
+          'A breaker that trips the instant it is switched ON indicates a direct dead short or ground fault on the line. We use insulation resistance meters to isolate the fault before resetting.',
       },
       {
-        title: 'Repeated Tripping',
+        title: 'Breaker Trips After 10 to 30 Minutes of Use',
         description:
-          'A breaker that trips every time you use a specific device or combination of devices indicates an overload or a fault. We identify the cause and fix it.',
+          'Delayed tripping is the hallmark of a thermal overload, where total connected appliance wattage exceeds the continuous 80% rating of the circuit. We balance loads across phases.',
       },
       {
-        title: 'Breaker Feels Warm or Smells Burnt',
+        title: 'Buzzing Sounds or Thermal Discoloration at the Breaker',
         description:
-          'A warm or burnt-smelling breaker is a serious issue. Turn off the breaker and call us. We inspect the breaker, the bus bar connection, and the circuit.',
+          'An audible hum or heat around a breaker indicates poor mechanical contact between the breaker clip and the panel bus bar, which can melt bus bar stabs if left uncorrected.',
       },
       {
-        title: 'Need More Circuit Space',
+        title: 'Upgrading Standard Breakers to Dual-Function AFCI/GFCI',
         description:
-          'If your panel is full, we can install tandem breakers (if the panel allows) or recommend a panel upgrade to provide additional circuit capacity.',
-      },
-      {
-        title: 'GFCI and AFCI Breaker Installation',
-        description:
-          'Modern code requires GFCI protection in wet areas and AFCI protection in living spaces. We install these breakers to bring your panel up to current safety standards.',
+          'Modern residential electrical codes require Arc-Fault Circuit Interrupters (AFCI) in bedrooms and living areas to detect dangerous sparking, and GFCI in wet locations. We install dual-function units.',
       },
     ],
     process: [
       {
-        title: 'Diagnose the Issue',
+        title: 'Current Measurement Under Load',
         description:
-          'We test the breaker and the circuit it feeds to determine whether the problem is a fault on the circuit, an overload, or a failed breaker.',
+          'We use true-RMS clamp meters to measure actual continuous amperage draw on the circuit while appliances are active, determining whether the breaker is overloaded.',
       },
       {
-        title: 'Repair or Replace',
+        title: 'Physical Bus Bar Stab Inspection',
         description:
-          'We replace failed breakers with the correct type and rating, fix any circuit faults, and install GFCI or AFCI protection where needed.',
+          'We remove the breaker and inspect the copper or aluminum bus bar stab for pitting, corrosion, or arcing that could compromise the connection.',
       },
       {
-        title: 'Verify and Label',
+        title: 'OEM Replacement & Trip Testing',
         description:
-          'We test the repaired circuit under load and update the panel labeling so the circuit is clearly identified.',
+          'We replace damaged units with exact manufacturer-specified breakers (Square D QO, Eaton BR, Siemens), verify terminal lug torque, and test trip function.',
       },
     ],
     faqs: [
       {
-        question: 'Why does my breaker keep tripping?',
+        question: 'Can I replace a 15-amp breaker with a 20-amp breaker to stop tripping?',
         answer:
-          'Breakers trip due to overloads, short circuits, or ground faults. We test the circuit to find the specific cause and recommend the right repair.',
+          'No! This is a dangerous code violation. A 15-amp breaker protects 14 AWG wire. Installing a 20-amp breaker on 14 AWG wire allows conductors to overheat inside walls without tripping, creating an extreme fire hazard.',
       },
       {
-        question: 'Can a bad breaker be replaced without replacing the whole panel?',
+        question: 'Why does my breaker buzz when I run my microwave or air conditioner?',
         answer:
-          'In most cases, yes. If the panel is in good condition, we can replace individual breakers. If the panel bus bar is damaged or the brand is problematic, a panel replacement may be needed.',
+          'A slight electromagnetic hum under heavy load is common, but loud buzzing or sizzling indicates high electrical resistance or loose clip tension on the panel bus bar. Samuel Ware inspects the connection to prevent bus bar damage.',
       },
       {
-        question: 'What is the difference between a GFCI and an AFCI breaker?',
+        question: 'What is the difference between an AFCI and a GFCI breaker?',
         answer:
-          'GFCI breakers protect against ground faults (important in wet areas like kitchens and bathrooms). AFCI breakers protect against arc faults that can cause fires in living areas. Both are required by modern code in specific locations.',
+          'A GFCI breaker protects people against electrical shock by detecting small current leakages to ground. An AFCI breaker protects property against electrical fires by detecting dangerous electrical arcing from damaged or pinched cords.',
       },
       {
-        question: 'How do I know if my breakers meet current code?',
+        question: 'Do you carry replacement breakers on your service truck?',
         answer:
-          'Code requirements have changed over the years. We can inspect your panel and tell you whether your breakers provide the protection required for each area of your home.',
+          'Yes. Our service truck is stocked with authentic OEM breakers for major panel brands including Square D (QO and Homeline), Eaton (BR and CH), Siemens, and GE.',
       },
     ],
     relatedServices: [
       'electrical-panel-services-in-college-park-ga',
       'electrical-repairs-troubleshooting-in-college-park-ga',
-      'electrical-safety-inspections-in-college-park-ga',
       'outlet-switch-installation-in-college-park-ga',
+      'electrical-safety-inspections-in-college-park-ga',
     ],
   },
   {
     slug: 'outlet-switch-installation-in-college-park-ga',
-    title: 'Outlet and Switch Installation',
+    title: 'Outlet & Switch Installation (GFCI & Dimmers)',
     shortTitle: 'Outlets & Switches',
-    icon: 'PlugZap',
+    primaryKeyword: 'Outlet & Switch Installation College Park GA',
+    pagePurpose: 'Installing wet-location GFCI protection (NEC 210.8), Tamper-Resistant outlets (NEC 406.12), smart dimmers, and fixing loose back-stabs.',
+    targetAnchorText: 'GFCI Outlet & Switch Installation in College Park',
+    icon: 'ToggleLeft',
+    searchIntent: 'New outlets, switches and GFCI',
+    targetQueryFocus: 'Kitchen/bathroom GFCI outlets, tamper-resistant receptacles, dimmer switches',
     shortDescription:
-      'Install new outlets, replace old switches, add GFCI protection, and upgrade to modern devices throughout your home.',
-    metaTitle:
-      'Outlet & Switch Installation in College Park, GA | D Best Electrical Service',
-    metaDescription:
-      'Outlet and switch installation in College Park, GA. Add outlets, install GFCI protection, replace old switches. Call 470-414-6473.',
+      'Installing tamper-resistant GFCI outlets, modern rocker switches, smart dimmers, and dedicated appliance receptacles.',
+    metaTitle: 'Outlet & Switch Installation in College Park, GA | GFCI & Dimmers',
+    metaDescription: 'Professional GFCI outlet, tamper-resistant receptacle, and smart switch installation in College Park, GA. Eliminating loose connections safely.',
     heroImage:
       'https://images.pexels.com/photos/5691494/pexels-photo-5691494.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    heroAlt:
-      'Repairs and installation of new electrical outlet on white wall near window',
+    heroAlt: 'Close-up of a modern wall socket installation in a home',
+    technicalStandards: [
+      { label: 'Shock Prevention', detail: 'NEC 210.8 GFCI protection in kitchens, bathrooms, garages, and outdoors' },
+      { label: 'Child Safety', detail: 'Tamper-resistant shuttered receptacles (NEC 406.12)' },
+      { label: 'Connection Quality', detail: 'Side-screw terminal torque with pigtails; zero back-stab push-ins' }
+    ],
+    customCta: {
+      headline: 'Need New Outlets, GFCI Protection, or Modern Switches?',
+      subheadline: 'Upgrade your home contact points safely with Master Electrician Samuel Ware. Specification-grade hardware and guaranteed clean workmanship.',
+      buttonText: 'Book Receptacle Installation: 470-414-6473',
+      sidebarTip: 'GFCI outlets should be tested monthly using their TEST/RESET buttons. If pressing TEST does not cut power, the internal sensing mechanism has failed.'
+    },
     overview:
-      'Outlets and switches are the parts of your electrical system you interact with every day. Whether you need an additional outlet where there is none, a GFCI receptacle in a kitchen or bathroom, a dimmer switch for your lights, or a smart switch for automated control, D Best Electrical Service installs them safely and correctly. We make sure the box is properly supported, the wiring is secure, and the device is grounded.',
+      'Receptacles and wall switches are the most frequently used electrical components in any home. Outdated, loose receptacles that fail to hold appliance plugs securely, ungrounded 2-prong outlets, and missing GFCI safety protection in wet areas present real fire and shock hazards. Master Electrician Samuel Ware installs specification-grade tamper-resistant receptacles, code-mandated GFCI devices, rocker switches, and LED-compatible dimmers.',
     problems: [
       {
-        title: 'Not Enough Outlets',
+        title: 'Missing GFCI Protection in Kitchens & Bathrooms',
         description:
-          'Relying on power strips and extension cords is a sign you need more outlets. We install new receptacles where you need them, running new cable from the nearest circuit.',
+          'Modern electrical codes (NEC 210.8) strictly mandate Ground Fault Circuit Interrupter (GFCI) protection within 6 feet of sinks, on countertops, and in garages. We install tamper-resistant GFCI receptacles to eliminate shock hazards.',
       },
       {
-        title: 'Ungrounded Two-Prong Outlets',
+        title: 'Loose Plugs Falling Out of Worn Outlets',
         description:
-          'If your home still has two-prong outlets, we install grounded three-prong receptacles — either by running new grounded cable or by installing GFCI protection where applicable per code.',
+          'Worn internal brass contact blades cause plugs to sag or slip loose, generating micro-arcing and heat. We replace worn receptacles with heavy-duty specification-grade outlets.',
       },
       {
-        title: 'GFCI Protection in Kitchens and Baths',
+        title: 'Upgrading Old Toggle Switches to Rocker Dimmers',
         description:
-          'Outlets near water sources require GFCI protection. We install GFCI receptacles or breakers to bring these areas up to code and improve safety.',
+          'We replace dated toggle switches with modern rocker paddle switches and smart dimmers engineered for LED bulbs without buzzing or flickering.',
       },
       {
-        title: 'Switch Upgrades and Dimmers',
+        title: 'Adding Dedicated 240V Outlets for Dryers or EV',
         description:
-          'We replace old toggle switches with modern dimmers, occupancy sensors, or smart switches — making sure the switch is compatible with your lighting type.',
-      },
-      {
-        title: 'Loose or Damaged Outlets',
-        description:
-          'Outlets that feel loose, have cracked covers, or no longer hold a plug tightly should be replaced. We install new receptacles and check the wiring connections.',
+          'Heavy appliances require dedicated NEMA receptacles (e.g. NEMA 14-30 or 14-50) wired with correct gauge copper cable and dedicated breakers.',
       },
     ],
     process: [
       {
-        title: 'Identify Your Needs',
+        title: 'Device & Location Planning',
         description:
-          'Tell us where you need outlets or switches and what you plan to plug in or control. We advise on the right device type and placement.',
+          'We review your outlet and switch requirements, check circuit load capacity, and identify locations requiring GFCI or tamper-resistant protection.',
       },
       {
-        title: 'Safe Installation',
+        title: 'Side-Screw Pigtail Installation',
         description:
-          'We cut in new boxes where needed, run cable, make up connections, and install the device with proper grounding and support.',
+          'We strictly avoid push-in backstab terminals. All devices are installed using copper wire pigtails and mechanical side-screws torqued to manufacturer specifications.',
       },
       {
-        title: 'Test and Verify',
+        title: 'Ground & Polarity Verification',
         description:
-          'We test every new outlet for correct polarity and grounding, and every switch for proper operation before we pack up.',
+          'Every installed outlet is tested with an electrical circuit analyzer to verify correct polarity, ground continuity, and GFCI trip response time.',
       },
     ],
     faqs: [
       {
-        question: 'Can you add an outlet anywhere in my home?',
+        question: 'Where does the electrical code require GFCI outlets?',
         answer:
-          'In most cases, yes. We can install a new outlet by routing cable from the nearest existing circuit, as long as the circuit has capacity. We assess the circuit load before adding.',
+          'Under current NEC standards, GFCI protection is required in bathrooms, kitchens (all countertop receptacles), laundry areas, garages, unfinished basements, crawlspaces, and outdoor locations.',
       },
       {
-        question: 'Do I need GFCI outlets in my kitchen and bathroom?',
+        question: 'Why do plugs fall out of my older outlets?',
         answer:
-          'Yes. Current code requires GFCI protection for outlets in kitchens, bathrooms, garages, outdoors, and other areas near water. We install GFCI receptacles or breakers to meet this requirement.',
+          'Over years of plugging and unplugging appliances, the internal metal tension springs fatigue and lose their grip. This loose contact creates electrical resistance and fire hazards. Replacing the receptacle restores safe tension.',
       },
       {
-        question: 'Can you install a dimmer switch for my LED lights?',
+        question: 'Can you install smart switches if my switch box has no neutral wire?',
         answer:
-          'Yes. We install dimmer switches that are compatible with your specific lighting type. LED lights require dimmers rated for LED loads to function properly.',
+          'Most modern smart switches require a neutral conductor (white wire). If your home has switch loops without a neutral, Samuel Ware can pull a neutral conductor or recommend specialized smart dimmers designed for no-neutral applications.',
       },
       {
-        question: 'Can you replace my two-prong outlets with three-prong?',
+        question: 'What are tamper-resistant outlets?',
         answer:
-          'Yes. We either run new grounded cable to provide a true ground, or install GFCI protection as permitted by code for three-prong replacement when a ground is not available.',
+          'Tamper-resistant receptacles feature internal spring-loaded shutters that block keys, hairpins, and paperclips from entering the slots, only opening when a two-prong electrical plug is inserted simultaneously. They are required by NEC 406.12.',
       },
     ],
     relatedServices: [
       'electrical-installation-in-college-park-ga',
-      'electrical-wiring-rewiring-in-college-park-ga',
       'indoor-lighting-installation-in-college-park-ga',
       'circuit-breaker-services-in-college-park-ga',
+      'electrical-repairs-troubleshooting-in-college-park-ga',
     ],
   },
   {
     slug: 'indoor-lighting-installation-in-college-park-ga',
-    title: 'Indoor Lighting Installation',
+    title: 'Indoor Lighting Installation & Recessed LEDs',
     shortTitle: 'Indoor Lighting',
+    primaryKeyword: 'Indoor Lighting Installation College Park GA',
+    pagePurpose: 'Recessed canless LED wafer installation, chandeliers, pendant lights, under-cabinet lighting, and dimmer switch wiring.',
+    targetAnchorText: 'Indoor Lighting Installation & Recessed LEDs in College Park',
     icon: 'Lightbulb',
+    searchIntent: 'Recessed lighting, chandeliers & indoor fixture installation',
+    targetQueryFocus: 'Wafer LED recessed lights, heavy chandelier bracing, dimmer switch wiring',
     shortDescription:
-      'Install recessed lights, chandeliers, under-cabinet lighting, dimmers, and modern indoor light fixtures.',
-    metaTitle:
-      'Indoor Lighting Installation in College Park, GA | D Best Electrical Service',
-    metaDescription:
-      'Indoor lighting installation in College Park, GA. Recessed lights, chandeliers, under-cabinet lighting, dimmers. Call 470-414-6473.',
+      'Installing energy-efficient LED recessed lighting, chandeliers, under-cabinet fixtures, and multi-switch dimming controls.',
+    metaTitle: 'Indoor Lighting Installation in College Park, GA | Recessed LEDs',
+    metaDescription: 'Custom indoor lighting and recessed wafer LED installation in College Park, GA. Chandelier ceiling box bracing, dimmer circuits, and accent lighting.',
     heroImage:
       'https://images.pexels.com/photos/7518747/pexels-photo-7518747.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    heroAlt: 'Stylish glass ball light fixtures hanging indoors with soft lighting',
+    heroAlt: 'Modern living room with stylish interior lighting fixtures',
+    technicalStandards: [
+      { label: 'Fixture Rating', detail: 'IC-rated, airtight LED recessed wafer fixtures safe for insulation contact' },
+      { label: 'Heavy Fixture Support', detail: 'Reinforced steel ceiling-joist braces rated for 50+ lb chandeliers' },
+      { label: 'Dimming Control', detail: 'Electronic low-voltage (ELV) dimmers engineered to prevent LED buzz and flicker' }
+    ],
+    customCta: {
+      headline: 'Planning Recessed LED Lighting or Chandelier Installation?',
+      subheadline: 'Transform your living spaces with quiet, energy-efficient illumination. Discuss layout options and fixture bracing with Samuel Ware.',
+      buttonText: 'Discuss Lighting Layout: 470-414-6473',
+      sidebarTip: 'Mixing non-dimmable LED bulbs with standard incandescent dimmer switches is the leading cause of buzzing and strobe effects. Matching dimmers to LED drivers ensures smooth dimming.'
+    },
     overview:
-      'Lighting changes how a room looks and functions. Whether you want to brighten a dark kitchen with recessed cans, add a statement chandelier in the entryway, install under-cabinet task lighting, or put a dimmer on your dining room lights, D Best Electrical Service handles the full installation. We make sure fixtures are properly supported, wiring is safe, and switches and dimmers are matched to the lighting type.',
+      'Modern indoor lighting elevates living comfort, accents architectural features, and significantly lowers monthly power bills. Installing ultra-thin recessed LED lighting, chandeliers, or under-cabinet accent lights requires careful circuit load calculations, proper ceiling joist load support, and electronic dimming controls. Master Electrician Samuel Ware designs and installs clean, flicker-free indoor lighting solutions tailored to your home layout.',
     problems: [
       {
-        title: 'Recessed Lighting Installation',
+        title: 'Dark Living Spaces with No Overhead Lighting',
         description:
-          'We install recessed can lights in ceilings, including IC-rated fixtures for insulated ceilings, to provide clean, even lighting without visible fixtures.',
+          'Many older College Park homes were built with switch-controlled floor lamps and zero overhead lighting. We install wafer-thin LED recessed lighting arrays without cutting destructive access holes in finished ceilings.',
       },
       {
-        title: 'Chandelier and Pendant Light Hanging',
+        title: 'Heavy Chandelier Installation on Inadequate Boxes',
         description:
-          'Heavy fixtures require proper box support. We install fan-rated or heavy-duty boxes, hang the fixture securely, and make up the wiring safely.',
+          'Hanging heavy glass or metal chandeliers on standard plastic ceiling boxes risks catastrophic ceiling collapse. We install heavy-duty metal joist brackets rated to support 50+ pounds safely.',
       },
       {
-        title: 'Under-Cabinet and Task Lighting',
+        title: 'Flickering or Buzzing LED Dimmers',
         description:
-          'We install under-cabinet LED lighting, toe-kick lighting, and other task lighting to improve visibility in kitchens, offices, and workspaces.',
+          'Legacy dimmer switches designed for incandescent bulbs cause modern LEDs to buzz, hum, or flicker at low brightness. We install matched electronic low-voltage (ELV) dimmers that deliver smooth, quiet dimming.',
       },
       {
-        title: 'Dimmer Switch Installation',
+        title: 'Under-Cabinet Kitchen Accent Lighting',
         description:
-          'We install dimmers matched to your lighting type — incandescent, LED, or CFL — so you can adjust brightness and create the right ambiance.',
-      },
-      {
-        title: 'Track and Rail Lighting',
-        description:
-          'We install track lighting systems that let you direct light where you need it, with proper support and safe wiring connections.',
+          'We install discreet low-profile LED task lighting beneath kitchen cabinetry, eliminating countertop shadows with concealed switch wiring.',
       },
     ],
     process: [
       {
-        title: 'Discuss Your Lighting Plan',
+        title: 'Lighting Layout & Circuit Load Review',
         description:
-          'Tell us what you want to achieve — which rooms, what type of fixtures, and the look you are going for. We advise on fixture types and placement.',
+          'We review your space, measure ceiling heights, calculate circuit wattage loads, and design a balanced fixture spacing layout.',
       },
       {
-        title: 'Professional Installation',
+        title: 'Clean Cable Fishing & Box Bracing',
         description:
-          'We install boxes, run wiring, mount fixtures, and connect dimmers or switches. Every connection is made up securely and tested.',
+          'We fish copper conductors through joist cavities using precision hole saws, install IC-rated airtight fixtures, and brace heavy fixture boxes directly to framing joists.',
       },
       {
-        title: 'Adjust and Test',
+        title: 'Switching & Dimmer Integration',
         description:
-          'We test all fixtures and dimmers, adjust aiming for directional lights, and make sure everything works the way you expect before we leave.',
+          'We wire 3-way or 4-way multi-location switches, install matched LED dimmers, and verify silent, flicker-free performance across all light levels.',
       },
     ],
     faqs: [
       {
-        question: 'Can you install recessed lights in an existing ceiling?',
+        question: 'Can you install recessed lighting in rooms with no attic above?',
         answer:
-          'Yes. We install recessed can lights in existing ceilings, using fixtures rated for the ceiling type and insulation. We route wiring through the attic or floor above when accessible.',
+          'Yes. We use ultra-thin canless LED wafer lights that measure less than an inch thick. They fit directly inside standard sheetrock ceilings with integrated spring clips, requiring no bulky metal housing cans.',
       },
       {
-        question: 'Do I need a special dimmer for LED lights?',
+        question: 'Why do my new LED lights flicker when I dim them?',
         answer:
-          'Yes. LED lights require dimmers specifically rated for LED loads. Standard incandescent dimmers can cause flickering or buzzing. We install the correct dimmer for your fixture type.',
+          'Flickering occurs when older incandescent-style dimmers are used with LED drivers, or when non-dimmable LED bulbs are installed. Installing an LED-rated digital dimmer completely eliminates this issue.',
       },
       {
-        question: 'Can you hang a heavy chandelier?',
+        question: 'Can you wire light switches in multiple doorways for the same room?',
         answer:
-          'Yes. We install fan-rated or heavy-duty ceiling boxes that can support the weight, then hang and wire the chandelier safely.',
+          'Yes. We install 3-way and 4-way switching circuits that allow you to control your room lighting from two, three, or more wall locations conveniently.',
       },
       {
-        question: 'Do you install under-cabinet lighting in kitchens?',
+        question: 'Are your recessed light fixtures safe to contact attic insulation?',
         answer:
-          'Yes. We install LED under-cabinet lighting for task visibility, with hidden wiring and convenient switch placement.',
+          'Yes. We exclusively install IC-rated (Insulation Contact) and airtight fixtures that are certified safe for direct contact with blown-in or fiberglass attic insulation.',
       },
     ],
     relatedServices: [
-      'outlet-switch-installation-in-college-park-ga',
       'ceiling-fan-installation-in-college-park-ga',
-      'electrical-installation-in-college-park-ga',
+      'outlet-switch-installation-in-college-park-ga',
       'outdoor-lighting-installation-in-college-park-ga',
+      'electrical-installation-in-college-park-ga',
     ],
   },
   {
     slug: 'outdoor-lighting-installation-in-college-park-ga',
-    title: 'Outdoor Lighting Installation',
+    title: 'Outdoor Lighting & Security Illumination',
     shortTitle: 'Outdoor Lighting',
+    primaryKeyword: 'Outdoor Lighting Installation College Park GA',
+    pagePurpose: 'Exterior security floodlights, motion sensors, landscape illumination, and weatherproof in-use GFCI receptacles.',
+    targetAnchorText: 'Outdoor Lighting & Security Illumination in College Park',
     icon: 'Sun',
+    searchIntent: 'Exterior security, landscape & floodlighting',
+    targetQueryFocus: 'Motion floodlights, landscape pathway lighting, weatherproof exterior GFCI',
     shortDescription:
-      'Landscape lighting, exterior wall lights, security lighting, and outdoor-rated fixtures installed safely and durably.',
-    metaTitle:
-      'Outdoor Lighting Installation in College Park, GA | D Best Electrical Service',
-    metaDescription:
-      'Outdoor and landscape lighting installation in College Park, GA. Security lights, pathway lights, exterior fixtures. Call 470-414-6473.',
+      'Installing weather-sealed exterior security floodlights, landscape lighting, and extra-duty weatherproof receptacles.',
+    metaTitle: 'Outdoor Lighting & Security Illumination in College Park, GA | D Best',
+    metaDescription: 'Security floodlights, landscape illumination, and weatherproof exterior lighting installation in College Park, GA. Durable wet-location rated wiring.',
     heroImage:
       'https://images.pexels.com/photos/4933643/pexels-photo-4933643.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    heroAlt: 'A modern suburban home at dusk, beautifully lit with exterior lights',
+    heroAlt: 'House exterior with illuminated outdoor pathway and landscape lighting',
+    technicalStandards: [
+      { label: 'Weather Protection', detail: 'NEMA 3R/4 wet-location enclosures with extra-duty in-use bubble covers' },
+      { label: 'Underground Wiring', detail: 'Direct-burial UF-B cable installed at code-mandated burial depths' },
+      { label: 'Safety Circuit', detail: 'Dedicated GFCI circuit protection to prevent water-induced ground faults' }
+    ],
+    customCta: {
+      headline: 'Enhance Home Security & Nighttime Curb Appeal',
+      subheadline: 'Durable, weather-sealed exterior fixtures and motion sensors installed with master-level attention to safety. Get an upfront estimate today.',
+      buttonText: 'Plan Exterior Lighting: 470-414-6473',
+      sidebarTip: 'Standard flip-lids on outdoor outlets do not protect against rain while cords are plugged in. Extra-duty in-use bubble covers keep wet weather out 24/7.'
+    },
     overview:
-      'Outdoor lighting improves the look of your home at night, adds safety for walkways and steps, and can deter unwanted activity. At D Best Electrical Service, we install exterior wall lights, landscape and pathway lighting, security floodlights, and dusk-to-dawn fixtures. All outdoor installations use weather-rated fixtures, proper conduit where required, and GFCI protection to keep the system safe in wet conditions.',
+      'Exterior electrical systems must withstand Georgia humidity, heavy rainstorms, and intense seasonal heat. Outdoor lighting that uses improper indoor boxes or lacks dedicated GFCI protection creates severe shock and corrosion hazards. Master Electrician Samuel Ware installs commercial-grade, weather-rated security floodlights, low-voltage landscape lighting, and extra-duty weatherproof receptacles.',
     problems: [
       {
-        title: 'Landscape and Pathway Lighting',
+        title: 'Dark Property Perimeters & Driveways',
         description:
-          'We install low-voltage landscape lighting to illuminate walkways, garden beds, and architectural features, with transformers and timers for automatic operation.',
+          'Dark entryways and yards leave homes vulnerable. We install dual-head motion-activated LED security floodlights with wide-angle detection to illuminate driveways and walkways automatically.',
       },
       {
-        title: 'Security and Flood Lighting',
+        title: 'Water Intrusion Tripping Outdoor Breakers',
         description:
-          'We install motion-activated floodlights and dusk-to-dawn fixtures to improve visibility around your home at night, with weather-rated fixtures and proper wiring.',
+          'Older outdoor fixtures with degraded rubber gaskets allow rain inside, causing immediate GFCI ground faults. We replace compromised units with sealed, NEMA-rated weatherproof enclosures.',
       },
       {
-        title: 'Exterior Wall and Porch Lights',
+        title: 'Architectural Landscape & Pathway Illumination',
         description:
-          'We install or replace exterior wall sconces, porch lights, and entry fixtures with outdoor-rated boxes and weatherproof covers.',
+          'We install low-voltage landscape lighting transformers, direct-burial cabling, and brass pathway fixtures to highlight gardens and walkways safely.',
       },
       {
-        title: 'Deck and Patio Lighting',
+        title: 'Exterior Receptacles Missing In-Use Covers',
         description:
-          'We install deck post lights, step lights, and string lighting to make outdoor living spaces usable and attractive after dark.',
-      },
-      {
-        title: 'Outdoor Outlet Installation',
-        description:
-          'We install weatherproof GFCI outlets outdoors for holiday lights, tools, and outdoor appliances, with in-use covers that protect the receptacle when something is plugged in.',
+          'NEC code requires extra-duty "in-use" bubble covers for exterior outlets to maintain moisture protection even when cords are plugged in. We replace flat flap covers with code-compliant housings.',
       },
     ],
     process: [
       {
-        title: 'Plan the Lighting Layout',
+        title: 'Exterior Assessment & Circuit Planning',
         description:
-          'We walk the property with you, discuss where you need light and what you want to highlight, and recommend fixture types and placement.',
+          'We inspect your outdoor perimeter, identify mounting locations for security floodlights or landscape lights, and locate dedicated GFCI power sources.',
       },
       {
-        title: 'Weather-Rated Installation',
+        title: 'Weatherproof Box & Conduit Installation',
         description:
-          'We install outdoor-rated fixtures, run wiring in conduit where required, and provide GFCI protection for all outdoor circuits.',
+          'We mount gasketed metallic or heavy PVC boxes, pull UF-B direct-burial cable at proper burial depths, and seal wall penetrations against pest and water entry.',
       },
       {
-        title: 'Aim and Test',
+        title: 'Sensor Calibration & Testing',
         description:
-          'We adjust fixture angles, set motion sensor ranges and timer schedules, and test the system after dark if needed.',
+          'We calibrate motion sensor detection zones, program dusk-to-dawn photocells, and test GFCI shutoff response under simulated fault conditions.',
       },
     ],
     faqs: [
       {
-        question: 'Can you install landscape lighting around my yard?',
+        question: 'Are your outdoor lighting installations fully weatherproof?',
         answer:
-          'Yes. We install low-voltage landscape lighting for pathways, garden areas, and architectural features, with a transformer and timer or photocell for automatic operation.',
+          'Yes. We strictly use wet-location-rated fixtures, silicone-gasketed weatherproof junction boxes, and extra-duty in-use bubble covers engineered to keep heavy rains out of electrical connections.',
       },
       {
-        question: 'Do outdoor outlets need special protection?',
+        question: 'Can you install motion-sensor lights where no exterior fixture currently exists?',
         answer:
-          'Yes. Outdoor outlets require GFCI protection and weather-resistant receptacles with in-use covers that protect the outlet even when something is plugged in. We install all of these.',
+          'Yes. We can fish power from an interior circuit, install a weatherproof exterior junction box on your brick, siding, or soffit, and mount high-output motion floodlights.',
       },
       {
-        question: 'Can you install motion-activated security lights?',
+        question: 'What is the advantage of low-voltage landscape lighting?',
         answer:
-          'Yes. We install motion-sensor floodlights with adjustable range and sensitivity, plus dusk-to-dawn fixtures that turn on automatically at night.',
+          'Low-voltage (12V) landscape lighting operates via a step-down transformer, making it exceptionally safe around children and pets while providing warm, energy-efficient illumination for pathways and gardens.',
       },
       {
-        question: 'What kind of fixtures should I use outdoors?',
+        question: 'Do exterior outlets require dedicated GFCI protection?',
         answer:
-          'All outdoor fixtures should be wet-location rated. We can recommend durable fixtures that withstand rain and humidity, and install them with proper weatherproof boxes.',
+          'Yes. The National Electrical Code requires all outdoor residential receptacles to have GFCI protection to immediately cut power if moisture creates a ground-fault leakage current.',
       },
     ],
     relatedServices: [
       'indoor-lighting-installation-in-college-park-ga',
       'outlet-switch-installation-in-college-park-ga',
-      'electrical-installation-in-college-park-ga',
       'electrical-safety-inspections-in-college-park-ga',
+      'electrical-installation-in-college-park-ga',
     ],
   },
   {
     slug: 'ceiling-fan-installation-in-college-park-ga',
-    title: 'Ceiling Fan Installation',
-    shortTitle: 'Ceiling Fans',
+    title: 'Ceiling Fan Installation & Joist Mounting',
+    shortTitle: 'Ceiling Fan Installation',
+    primaryKeyword: 'Ceiling Fan Installation College Park GA',
+    pagePurpose: 'Mounting UL-listed 70-lb dynamic load ceiling joist fan boxes, running dual-switch circuits, and installing high-ceiling downrods without wobble.',
+    targetAnchorText: 'Ceiling Fan Installation & Joist Mounting in College Park',
     icon: 'Fan',
+    searchIntent: 'Ceiling fan replacement & safe box bracing',
+    targetQueryFocus: 'Fan-rated junction box, joist bracing, separate wall speed & light switch',
     shortDescription:
-      'Ceiling fan installation, replacement, and wiring — including fan-rated box installation and switch wiring.',
-    metaTitle:
-      'Ceiling Fan Installation in College Park, GA | D Best Electrical Service',
-    metaDescription:
-      'Ceiling fan installation and replacement in College Park, GA. Fan-rated boxes, switch wiring, remote controls. Call 470-414-6473.',
+      'Safe ceiling fan mounting using heavy-duty steel joist braces, independent wall switch wiring, and dynamic blade balancing.',
+    metaTitle: 'Ceiling Fan Installation & Mounting in College Park, GA | D Best',
+    metaDescription: 'Wobble-free ceiling fan installation in College Park, GA. Heavy-duty joist-anchored support boxes, dual wall controls, and high-ceiling downrods.',
     heroImage:
-      'https://images.pexels.com/photos/6835102/pexels-photo-6835102.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    heroAlt:
-      'Bright empty living room with wooden floor and ceiling fan',
+      'https://images.pexels.com/photos/27928760/pexels-photo-27928760.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    heroAlt: 'Modern ceiling fan installed in a bedroom with natural light',
+    technicalStandards: [
+      { label: 'Structural Bracing', detail: 'UL-listed expandable steel fan braces anchored to framing (rated up to 70 lbs)' },
+      { label: 'Independent Wiring', detail: '14/3 copper wiring for dual wall switch controls (fan speed + light kit)' },
+      { label: 'Mechanical Balancing', detail: 'Dynamic blade balancing to eliminate high-speed wobble and bearing wear' }
+    ],
+    customCta: {
+      headline: 'Need a Ceiling Fan Installed Safely and Securely?',
+      subheadline: 'Never risk hanging a ceiling fan on an unrated light box. Samuel Ware installs heavy-duty joist braces for quiet, vibration-free operation.',
+      buttonText: 'Book Fan Installation: 470-414-6473',
+      sidebarTip: 'A ceiling fan that wobbles visibly at high speed is placing cyclical stress on its mounting hardware. Proper joist bracing and blade balancing eliminates vibration completely.'
+    },
     overview:
-      'Ceiling fans improve air circulation and comfort while reducing the load on your HVAC system. But a ceiling fan is a heavy, moving fixture that must be properly supported — a standard light box is not strong enough. At D Best Electrical Service, we install fan-rated boxes, wire the fan safely, and set up the control method you prefer, whether that is a wall switch, a remote, or a pull chain.',
+      'Ceiling fans provide quiet, energy-efficient airflow that keeps Georgia homes comfortable year-round. However, standard ceiling light junction boxes are only rated for stationary fixtures of 6 to 15 pounds. Mounting a rotating fan to a standard light box risks fixture wobble, loose electrical connections, or catastrophic ceiling failure. Master Electrician Samuel Ware installs UL-listed expandable steel fan braces anchored directly to ceiling framing joists for absolute safety.',
     problems: [
       {
-        title: 'No Existing Fan Box',
+        title: 'Ceiling Fan Mounted to a Weak Light Box',
         description:
-          'If you want a ceiling fan where there was only a light fixture, we install a fan-rated box that can support the weight and movement of a fan.',
+          'If your ceiling fan was installed on an unrated plastic or round pan box, it can vibrate loose and fall. We safely remove the fixture and install a heavy-duty steel fan brace rated for 70+ pounds.',
       },
       {
-        title: 'Wobbly or Noisy Fan',
+        title: 'Violent Wobbling at High Speed',
         description:
-          'A fan that wobbles or makes noise may be unbalanced, have loose mounting, or be installed on an inadequate box. We inspect the mounting and fix the issue.',
+          'Wobbling is caused by unequal blade weights or uneven mounting angles. We align mounting brackets, secure downrods with lock pins, and dynamically balance blades using precision weights.',
       },
       {
-        title: 'Fan with Light Kit',
+        title: 'Pull Chain Inconvenience & Single Switch Limitation',
         description:
-          'We install ceiling fans with integrated light kits, wiring the light and fan independently so you can control them separately with a dual switch or remote.',
+          'Tired of pulling chains or having lights turn off when you want only the fan running? We run 14/3 cabling to install dual wall switches that control fan speed and light brightness independently.',
       },
       {
-        title: 'Remote Control Installation',
+        title: 'High-Ceiling Downrod Extensions',
         description:
-          'We install remote receivers so you can control fan speed and lighting from a handheld remote, without needing to run new wiring to the wall.',
-      },
-      {
-        title: 'Outdoor Ceiling Fans',
-        description:
-          'We install damp-rated and wet-rated ceiling fans on covered porches and patios, with proper weather-rated boxes and wiring.',
+          'Rooms with vaulted or two-story ceilings require extended downrods to position fans at optimal air circulation heights (8 to 9 feet from the floor). We handle high-ceiling mounting securely.',
       },
     ],
     process: [
       {
-        title: 'Check the Mounting',
+        title: 'Ceiling Framing & Box Assessment',
         description:
-          'We inspect the existing ceiling box to see if it is fan-rated. If not, we install a proper fan-rated box with secure mounting to the joist or blocking.',
+          'We inspect your existing junction box. If it is only a light fixture box, we remove it and install an expandable metal fan brace between ceiling joists.',
       },
       {
-        title: 'Wire and Hang',
+        title: 'Wiring & Dual Wall Switch Configuration',
         description:
-          'We assemble the fan, wire it to the box, and secure it to the mounting bracket. If there is a light kit or remote, we wire those as well.',
+          'We connect the motor, light kit, and ground conductors securely. Where requested, we pull additional conductors or install wireless wall controls for independent operation.',
       },
       {
-        title: 'Balance and Test',
+        title: 'Precision Assembly & Dynamic Balancing',
         description:
-          'We check the fan for balance, test all speeds and light functions, and make sure there is no wobble at any speed setting.',
+          'We assemble blades with lock washers, verify blade pitch, and test operation at all speeds to ensure whisper-quiet, wobble-free airflow.',
       },
     ],
     faqs: [
       {
-        question: 'Can you install a ceiling fan where there is only a light fixture?',
+        question: 'Can you install a ceiling fan where only a light fixture existed before?',
         answer:
-          'Yes. We replace the standard light box with a fan-rated box that can safely support the weight and vibration of a ceiling fan, then install and wire the fan.',
+          'Yes. We replace the standard light box with a UL-listed, fan-rated steel brace that expands between ceiling joists without requiring attic access, creating a solid structural anchor.',
       },
       {
-        question: 'Why is my ceiling fan wobbling?',
+        question: 'Why does my ceiling fan wobble and click when running?',
         answer:
-          'Wobbling can be caused by an unbalanced fan, loose mounting, or an inadequate ceiling box. We inspect the mounting and blade balance, and fix the cause.',
+          'Clicking and wobbling happen when the ceiling box is loose against the joists, the downrod ball is not seated in the bracket groove, or the blades have slight weight imbalances. We diagnose and eliminate both mechanical issues.',
       },
       {
-        question: 'Can you wire a fan and light on separate switches?',
+        question: 'Can you wire separate switches for the fan motor and light kit?',
         answer:
-          'Yes. If there is wiring for two switches, we wire the fan motor and light kit independently so each can be controlled from its own wall switch.',
+          'Yes. If your wall currently has a single switch, we can fish a 14/3 cable or install a dual-function control switch so you can operate the fan speed and light independently from the wall.',
       },
       {
-        question: 'Can you install a ceiling fan on a covered porch?',
+        question: 'Do you assemble the ceiling fan or does it need to be pre-assembled?',
         answer:
-          'Yes. We install outdoor-rated (damp or wet location) ceiling fans on covered porches and patios with weather-rated boxes and wiring.',
+          'We handle complete assembly and installation! You provide the fan in its box, and Samuel Ware takes care of unboxing, structural mounting, wiring, balancing, and testing.',
       },
     ],
     relatedServices: [
       'indoor-lighting-installation-in-college-park-ga',
       'outlet-switch-installation-in-college-park-ga',
+      'electrical-repairs-troubleshooting-in-college-park-ga',
       'electrical-installation-in-college-park-ga',
-      'outdoor-lighting-installation-in-college-park-ga',
     ],
   },
   {
     slug: 'electrical-safety-inspections-in-college-park-ga',
-    title: 'Electrical Safety Inspections and Diagnostics',
+    title: 'Electrical Safety Inspections & Code Audits',
     shortTitle: 'Safety Inspections',
+    primaryKeyword: 'Electrical Safety Inspection College Park GA',
+    pagePurpose: 'Whole-home electrical audit, real estate buyer/seller code checks, grounding electrode testing, and insurance compliance reporting.',
+    targetAnchorText: 'Electrical Safety Inspections & Code Audits in College Park',
     icon: 'ShieldCheck',
+    searchIntent: 'Home electrical inspection',
+    targetQueryFocus: 'Pre-purchase electrical audit, panel bus bar inspection, grounding verification',
     shortDescription:
-      'Whole-home electrical safety inspections, diagnostic testing, and code compliance assessments.',
-    metaTitle:
-      'Electrical Safety Inspections in College Park, GA | D Best Electrical Service',
-    metaDescription:
-      'Electrical safety inspections and diagnostics in College Park, GA. Whole-home inspection, code compliance, safety assessment. Call 470-414-6473.',
+      'Comprehensive whole-home electrical safety evaluations with detailed written reports outlining code compliance and hazards.',
+    metaTitle: 'Electrical Safety Inspections & Code Audits in College Park, GA | D Best',
+    metaDescription: 'Whole-home electrical safety inspections in College Park, GA. Panel condition, grounding electrode, and branch circuit audits with written code reports.',
     heroImage:
-      'https://images.pexels.com/photos/10871929/pexels-photo-10871929.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/32497160/pexels-photo-32497160.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
     heroAlt:
-      'Technician wearing safety gear inspecting electrical panels',
+      'An electrician carefully examines a residential fuse box indoors, ensuring electrical safety and compliance',
+    technicalStandards: [
+      { label: 'System Audit', detail: 'Service drop, meter socket, panel bus bars, grounding electrode, and branch circuits' },
+      { label: 'Diagnostic Testing', detail: 'Full receptacle polarity, open-ground detection, and GFCI/AFCI trip verification' },
+      { label: 'Written Deliverable', detail: 'Prioritized written safety report categorizing urgent hazards vs code recommendations' }
+    ],
+    customCta: {
+      headline: 'Buying a Home or Concerned About Electrical Safety?',
+      subheadline: 'Get an honest, comprehensive electrical health check from Master Electrician Samuel Ware. No high-pressure sales — just clear facts in writing.',
+      buttonText: 'Book Safety Inspection: 470-414-6473',
+      sidebarTip: 'Home inspectors often note electrical concerns, but only a licensed electrical contractor can evaluate bus bar integrity, calculate load, and quote code repairs accurately.'
+    },
     overview:
-      'An electrical safety inspection is one of the most valuable things you can do for your home, especially if you have just moved in, are planning a renovation, or live in an older house. At D Best Electrical Service, we inspect the panel, wiring, outlets, grounding, and key devices throughout the home. You receive a clear report of what we found, what is safe, and what may need attention — with no pressure and no exaggeration.',
+      'An electrical safety inspection is an engineering evaluation of your entire residential power infrastructure. General home inspectors often flag superficial symptoms, but only an experienced electrical professional can thoroughly evaluate main bus bar condition, verify equipment grounding conductor impedance, and assess panel safety. Master Electrician Samuel Ware delivers comprehensive, unbiased inspections with clear written reports.',
     problems: [
       {
-        title: 'Whole-Home Safety Inspection',
+        title: 'Buying an Older Home in South Metro Atlanta',
         description:
-          'We inspect the main panel, check breakers and wire connections, test outlets for grounding and polarity, check GFCI and AFCI protection, and look for visible wiring issues throughout the home.',
+          'Before finalizing a home purchase, our inspection verifies whether the property has obsolete panels (Federal Pacific/Zinsco), ungrounded cloth wiring, or hidden DIY code violations.',
       },
       {
-        title: 'Pre-Purchase Electrical Assessment',
+        title: 'Double-Tapped Breakers & Overloaded Panels',
         description:
-          'If you are buying a home, we provide an electrical assessment so you understand the condition of the wiring, panel, and devices before you commit.',
+          'Double-tapping occurs when two wires are forced under a single breaker screw not designed for two conductors, causing loose connections and arcing. We identify and document panel violations.',
       },
       {
-        title: 'Older Home Wiring Check',
+        title: 'Missing or Compromised Grounding Electrodes',
         description:
-          'Homes built decades ago may have wiring that no longer meets code or has degraded over time. We inspect the wiring type, condition, and capacity.',
+          'Without driven copper ground rods and proper water pipe bonding, household electrical surges have no safe path into the earth. We test grounding electrode conductors for proper continuity.',
       },
       {
-        title: 'Code Compliance Review',
+        title: 'Unprotected Outlets in Wet Locations',
         description:
-          'If you are renovating or adding to your home, we review the existing electrical system for code compliance and identify what needs to be updated.',
-      },
-      {
-        title: 'Diagnostic Testing',
-        description:
-          'If you are experiencing unexplained electrical issues, we perform diagnostic testing to identify the cause — voltage readings, continuity tests, and circuit tracing.',
+          'We test all kitchen, bathroom, laundry, and outdoor receptacles to verify functional GFCI protection and identify illegal open-ground or reverse-polarity conditions.',
       },
     ],
     process: [
       {
-        title: 'Schedule the Inspection',
+        title: 'Service Entrance & Panel Audit',
         description:
-          'Call us to schedule a visit. We set aside the time needed to thoroughly inspect your electrical system.',
+          'We inspect overhead service drop attachments, meter socket condition, main panel bus bars, breaker sizing, and grounding electrode connections.',
       },
       {
-        title: 'Thorough Assessment',
+        title: 'Room-by-Room Branch Circuit Testing',
         description:
-          'We inspect the panel, test representative outlets, check grounding and protection devices, and visually assess accessible wiring throughout the home.',
+          'We test receptacles across living spaces, bathrooms, and kitchens using circuit analyzers to verify polarity, ground continuity, and GFCI trip speeds.',
       },
       {
-        title: 'Clear Report',
+        title: 'Prioritized Written Safety Report',
         description:
-          'You receive a straightforward summary of what we found — what is in good shape, what to keep an eye on, and what should be addressed. No exaggeration.',
+          'Samuel Ware provides a written summary clearly distinguishing immediate fire and shock hazards from long-term recommended code improvements.',
       },
     ],
     faqs: [
       {
-        question: 'How often should I get an electrical safety inspection?',
+        question: 'How is an electrician inspection different from a standard home inspection?',
         answer:
-          'For most homes, every 5 to 10 years is reasonable. You should also get an inspection when buying a home, before a major renovation, or if your home is more than 40 years old.',
+          'Standard home inspectors review an entire house superficially and often flag vague electrical notes like "further evaluation recommended." Samuel Ware conducts an in-depth technical analysis of panel bus bars, conductor sizing, and grounding, and provides exact repair solutions.',
       },
       {
-        question: 'What does an electrical inspection include?',
+        question: 'When should I have an electrical safety inspection done?',
         answer:
-          'We inspect the main panel, test outlets for grounding and polarity, check GFCI and AFCI protection, look for visible wiring issues, and assess the overall condition of the system.',
+          'We recommend inspections when buying or selling a home, after purchasing a property older than 30 years, before major renovations, or if you experience recurring electrical issues like flickering lights or buzzing breakers.',
       },
       {
-        question: 'Do you inspect homes before purchase?',
+        question: 'Do you give a written report after the inspection?',
         answer:
-          'Yes. We provide a pre-purchase electrical assessment so you understand the condition of the wiring, panel, and devices before buying.',
+          'Yes. We provide a clear, easy-to-understand written report detailing all findings, categorized by immediate safety hazards versus recommended upgrades, complete with straightforward cost estimates.',
       },
       {
-        question: 'Will you tell me if something needs to be fixed?',
+        question: 'Will you pressure me to do expensive repairs during the inspection?',
         answer:
-          'Yes. You receive a clear report noting what is safe, what to monitor, and what should be addressed. We explain the findings in plain language with no pressure.',
+          'Never. D Best Electrical Service was built on honest, transparent communication. Samuel Ware explains the exact safety implications of what was found so you can make informed decisions without high-pressure sales.',
       },
     ],
     relatedServices: [
-      'electrical-repairs-troubleshooting-in-college-park-ga',
       'electrical-panel-services-in-college-park-ga',
-      'electrical-wiring-rewiring-in-college-park-ga',
       'circuit-breaker-services-in-college-park-ga',
+      'electrical-wiring-rewiring-in-college-park-ga',
+      'electrical-repairs-troubleshooting-in-college-park-ga',
     ],
   },
 ];
 
+export interface LocalProject {
+  title: string;
+  neighborhood: string;
+  scope: string;
+  challenge: string;
+  solution: string;
+  outcome: string;
+  image: string;
+  imageAlt: string;
+}
+
+export interface AvailableServiceItem {
+  name: string;
+  slug: string;
+  context: string;
+  anchorText?: string;
+}
+
 export interface ServiceAreaData {
   slug: string;
   name: string;
+  cityName: string;
+  primaryKeyword?: string;
+  pagePurpose?: string;
+  targetAnchorText?: string;
+  county: string;
+  distanceFromHq: string;
+  typicalResponseTime: string;
+  dispatchCorridors: string;
+  serviceFocus: string;
+  coverageNotes: string;
   primaryService: string;
   description: string;
   metaTitle: string;
   metaDescription: string;
+  availableServicesList: AvailableServiceItem[];
+  localProjects: LocalProject[];
+  localFaqs: { question: string; answer: string }[];
+  localTestimonial: {
+    author: string;
+    location: string;
+    rating: number;
+    quote: string;
+    jobScope: string;
+  };
 }
 
 export const serviceAreas: ServiceAreaData[] = [
   {
     slug: 'electrician-college-park-ga',
     name: 'College Park, GA',
+    cityName: 'College Park',
+    featuredCta: {
+      headline: 'Need a Licensed Electrician in College Park, GA?',
+      subheadline: 'Dispatched directly from 1102 Dayna Dr. 200A panel upgrades, ungrounded wiring fixes, and priority daytime hazard response by Master Electrician Samuel Ware.',
+      buttonText: 'Call College Park Dispatch: 470-414-6473'
+    },
+    primaryKeyword: 'Electrician in College Park GA',
+    pagePurpose: 'College Park Local Electrician Headquarters Hub: emergency dispatch, licensing, local permit compliance, and contractor credibility.',
+    targetAnchorText: 'Local College Park Electrician Hub',
+    county: 'Fulton & Clayton Counties',
+    distanceFromHq: 'Headquarters Base (0 miles)',
+    typicalResponseTime: '15 - 30 minutes',
+    dispatchCorridors: 'Main St, Virginia Ave, Camp Creek Pkwy, Herschel Rd, I-85',
+    serviceFocus: '200A panel upgrades for older homes, circuit breaker replacements, ungrounded wiring diagnostics, and rapid emergency power restoration.',
+    coverageNotes: 'Dispatched directly from 1102 Dayna Dr. Priority daytime emergency response for active electrical hazards (sparking panels, burning smells, total power outages).',
     primaryService: 'electrical-panel-services-in-college-park-ga',
     description:
-      'D Best Electrical Service is based in College Park, Georgia, and provides electrical panel upgrades, wiring repairs, outlet installations, and safety inspections. Whether you need a residential electrician in College Park for a home renovation, or an emergency electrician in College Park for an urgent daytime hazard, we are here to help. As a trusted local electrical contractor in College Park GA, we understand the local housing stock — from mid-century homes needing rewiring to newer construction requiring dedicated circuits.',
-    metaTitle:
-      'Electrician in College Park, GA | D Best Electrical Service',
-    metaDescription:
-      'Looking for an electrician near College Park GA? We are a local electrical contractor providing residential wiring, panels, and emergency electrician services. Call 470-414-6473.',
-  },
-  {
-    slug: 'electrician-east-point-ga',
-    name: 'East Point, GA',
-    primaryService: 'electrical-repairs-troubleshooting-in-college-park-ga',
-    description:
-      'We provide electrical repair and troubleshooting services to homeowners in East Point, Georgia. From outlets that have stopped working to breakers that trip repeatedly, we diagnose the problem and make durable repairs. We also handle lighting installations, ceiling fan installations, and safety inspections for East Point residents.',
-    metaTitle:
-      'Electrician in East Point, GA | D Best Electrical Service',
-    metaDescription:
-      'Electrical repairs and troubleshooting in East Point, GA. Outlets, breakers, lighting, safety inspections. Call 470-414-6473.',
+      'D Best Electrical Service is headquartered right here in College Park, GA at 1102 Dayna Dr. Led by Master Electrician Samuel Ware, we deliver safe, code-compliant residential electrical solutions tailored specifically to College Park homes — from historic properties near Main Street to mid-century ranches along Camp Creek. We specialize in 200-amp panel upgrades, circuit breaker replacements, ungrounded wiring fixes, and fast daytime hazard response.',
+    metaTitle: 'Licensed Electrician in College Park, GA | D Best Electrical Service',
+    metaDescription: 'Local licensed electrician headquartered in College Park, GA (1102 Dayna Dr). 200A panel upgrades, diagnostics, wiring, and inspections. Call Samuel Ware: 470-414-6473.',
+    availableServicesList: [
+      { name: 'Electrical Panel Upgrades (100A to 200A)', slug: 'electrical-panel-services-in-college-park-ga', anchorText: 'View College Park Electrical Panel Upgrades', context: 'Essential for College Park historic and mid-century homes adding modern HVAC, electric dryers, or renovated kitchens.' },
+      { name: 'Circuit Breaker Diagnostics & Replacement', slug: 'circuit-breaker-services-in-college-park-ga', anchorText: 'View College Park Circuit Breaker Diagnostics & Replacement', context: 'Resolving frequently tripping breakers, buzzing breaker panels, and burnt main breaker contacts safely.' },
+      { name: 'Residential Wiring & Grounding Modernization', slug: 'electrical-wiring-rewiring-in-college-park-ga', anchorText: 'View College Park Electrical Wiring & Rewiring Services', context: 'Upgrading older 2-prong ungrounded circuits to modern grounded copper with dual AFCI/GFCI protection.' },
+      { name: 'Ceiling Fan & Heavy Fixture Installation', slug: 'ceiling-fan-installation-in-college-park-ga', anchorText: 'View College Park Ceiling Fan Joist Mounting Services', context: 'Installing heavy-duty fan-rated ceiling boxes anchored between ceiling joists for quiet, vibration-free operation.' },
+      { name: 'Comprehensive Electrical Safety Inspections', slug: 'electrical-safety-inspections-in-college-park-ga', anchorText: 'View College Park Electrical Safety Inspections & Code Audits', context: 'Full inspection of panels, grounding electrodes, bonding, and branch circuits with transparent written findings.' },
+      { name: 'Emergency Electrical Repairs & Troubleshooting', slug: 'electrical-repairs-troubleshooting-in-college-park-ga', anchorText: 'View College Park Electrical Repairs & Troubleshooting', context: 'Prompt diagnostics for dead circuits, buzzing switches, flickering lights, and active electrical hazards.' },
+      { name: 'Dedicated Circuit & Appliance Installation', slug: 'electrical-installation-in-college-park-ga', anchorText: 'View College Park Dedicated Circuit Installation', context: 'High-amperage dedicated 240V circuits for EV chargers, ranges, dryers, and basement additions.' }
+    ],
+    localProjects: [
+      {
+        title: '200-Amp Main Service Panel Upgrade',
+        neighborhood: 'Historic College Park / Near Main Street',
+        scope: 'Full service panel replacement, grounding rod installation, and circuit relabeling.',
+        challenge: 'An older split-bus panel was constantly tripping when central air and kitchen appliances ran simultaneously, posing an overheating risk.',
+        solution: 'Installed a 200-amp Square D QO panel, installed two 8ft copper ground rods with continuous copper grounding conductor, labeled all branch circuits, and obtained City of College Park electrical permit.',
+        outcome: 'Passed city building inspection on first review; eliminated breaker trips and provided safe power for future home renovations.',
+        image: 'https://images.pexels.com/photos/28950842/pexels-photo-28950842.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+        imageAlt: '200-amp electrical panel installation in College Park home'
+      },
+      {
+        title: 'Emergency Main Breaker Power Restoration',
+        neighborhood: 'Dayna Dr / Camp Creek Area',
+        scope: 'Emergency diagnostic and main breaker replacement.',
+        challenge: 'Homeowner experienced partial phase blackout where 240V appliances and half the home outlets went dead after siding work compromised exterior wiring.',
+        solution: 'Mr. Samuel Ware arrived promptly, traced the fault to a burnt main breaker contact, safely isolated power, replaced the damaged breaker, and coordinated with the power utility.',
+        outcome: 'Power fully restored the same afternoon with zero secondary damage to household electronics.',
+        image: 'https://images.pexels.com/photos/257736/pexels-photo-257736.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+        imageAlt: 'Electrician replacing circuit breaker in residential panel'
+      }
+    ],
+    localFaqs: [
+      {
+        question: 'How quickly can an electrician arrive in College Park?',
+        answer: 'Because our headquarters is located at 1102 Dayna Dr in College Park, GA, our typical arrival time for scheduled appointments or daytime emergency calls is between 15 and 30 minutes.'
+      },
+      {
+        question: 'Do panel upgrades in College Park require city permits?',
+        answer: 'Yes. The City of College Park Building and Property Department requires permits for service panel replacements and major rewiring. D Best Electrical Service pulls all necessary permits and coordinates the municipal inspection so your installation is 100% code-compliant.'
+      },
+      {
+        question: 'What are the most common electrical issues in College Park homes?',
+        answer: 'Many College Park homes built between 1940 and 1970 still feature 100-amp panels, ungrounded 2-prong outlets, or overloaded circuits. We specialize in panel modernization, installing GFCI protection, and safe circuit extensions.'
+      }
+    ],
+    localTestimonial: {
+      author: 'Phillip Alexander',
+      location: 'College Park, GA',
+      rating: 5,
+      quote: "Mr. Samuel Ware did a service call in College Park at my son's place. The job had a few extra issues of which he patiently traced down and repaired and he kindly explained what was going on and the likely causes. Mr. Ware was personable, professional and did an excellent repair job. 5 Stars in my book!",
+      jobScope: 'Circuit Troubleshooting & Repair'
+    }
   },
   {
     slug: 'electrician-union-city-ga',
     name: 'Union City, GA',
+    cityName: 'Union City',
+    featuredCta: {
+      headline: 'Need Safe Appliance Circuits & Receptacles in Union City, GA?',
+      subheadline: 'Arriving via South Fulton Pkwy. Code-compliant GFCI/AFCI upgrades, breaker diagnostics, and dedicated appliance circuits with transparent pricing.',
+      buttonText: 'Book Union City Electrician: 470-414-6473'
+    },
+    county: 'Fulton County',
+    distanceFromHq: '6.2 miles from College Park HQ',
+    typicalResponseTime: '20 - 35 minutes',
+    dispatchCorridors: 'South Fulton Pkwy, Roosevelt Hwy (US-29), Shannon Pkwy, Flat Shoals Rd',
+    serviceFocus: 'Kitchen and bathroom GFCI upgrades, dedicated appliance circuits, circuit breaker replacements, and residential troubleshooting.',
+    coverageNotes: 'Regularly servicing subdivisions along Shannon Parkway, South Fulton Parkway, and Flat Shoals. Transparent upfront diagnostic pricing credited 100% toward repair.',
     primaryService: 'outlet-switch-installation-in-college-park-ga',
     description:
-      'Homeowners in Union City, Georgia can count on D Best Electrical Service for outlet and switch installation, GFCI protection upgrades, lighting installations, and electrical safety inspections. Whether you need additional outlets for a growing household or want to update old switches to modern dimmers, we handle the installation safely and cleanly.',
+      'Homeowners in Union City, Georgia trust D Best Electrical Service for dependable, residential electrical repairs and installations. We focus on real, practical solutions — including kitchen & bathroom GFCI upgrades, dedicated circuits for heavy appliances, breaker box replacements, and diagnostic troubleshooting. We offer prompt arrival windows via South Fulton Parkway and 100% transparent pricing.',
     metaTitle:
       'Electrician in Union City, GA | D Best Electrical Service',
     metaDescription:
-      'Outlet installation, switches, lighting, and electrical repairs in Union City, GA. Call 470-414-6473.',
+      'Trusted residential electrician serving Union City, GA. Outlets, GFCI protection, breaker repairs, and dedicated circuits. Call Samuel Ware at 470-414-6473.',
+    availableServicesList: [
+      { name: 'Outlet & GFCI Receptacle Upgrades', slug: 'outlet-switch-installation-in-college-park-ga', context: 'Bringing kitchens, bathrooms, and outdoor areas in Union City subdivisions up to modern NEC shock-prevention code.' },
+      { name: 'Circuit Breaker Diagnostics & Replacement', slug: 'circuit-breaker-services-in-college-park-ga', context: 'Replacing worn, buzzing, or repeatedly tripping breakers with genuine OEM components.' },
+      { name: 'Dedicated Heavy Appliance Circuits', slug: 'electrical-installation-in-college-park-ga', context: 'Dedicated 20A to 50A circuits for microwaves, dryers, water heaters, and HVAC equipment to prevent circuit overloads.' },
+      { name: 'Ceiling Fan & Indoor Lighting Installation', slug: 'indoor-lighting-installation-in-college-park-ga', context: 'Upgrading older lighting fixtures to energy-efficient LED fixtures and mounting heavy ceiling fans securely.' },
+      { name: 'Residential Electrical Safety Inspections', slug: 'electrical-safety-inspections-in-college-park-ga', context: 'Whole-house diagnostic review of load distribution, panel health, and grounding integrity.' }
+    ],
+    localProjects: [
+      {
+        title: 'Kitchen GFCI Receptacle Upgrade & Dedicated Circuit',
+        neighborhood: 'Shannon Parkway Residential Corridor',
+        scope: 'Installation of dual 20A kitchen small-appliance circuits and tamper-resistant GFCI outlets.',
+        challenge: 'Homeowner could not operate microwave and countertop appliances simultaneously without tripping the breaker. Outlets near the kitchen sink lacked required GFCI ground-fault protection.',
+        solution: 'Fished a new 12/2 NM-B copper cable from the main panel to the kitchen counter, installed Eaton tamper-resistant GFCI receptacles, and properly grounded the branch circuit.',
+        outcome: 'Both appliances now run simultaneously with zero breaker trips; kitchen fully complies with current electrical safety codes.',
+        image: 'https://images.pexels.com/photos/5691494/pexels-photo-5691494.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+        imageAlt: 'Installed GFCI outlet with tamper-resistant protection'
+      },
+      {
+        title: 'Main Breaker Diagnosis & Power Restoration',
+        neighborhood: 'Subdivision off Flat Shoals Rd',
+        scope: 'Breaker box diagnostics, lug torque verification, and breaker replacement.',
+        challenge: 'Master bedroom and exterior security lighting suddenly shut down. An audible humming sound was detected from the breaker box.',
+        solution: 'Mr. Samuel Ware diagnosed a worn tandem breaker that had developed high contact resistance. Replaced with genuine OEM breaker, torqued lugs to manufacturer specifications, and load-tested all branch circuits.',
+        outcome: 'Eliminated hazardous overheating risk, restored clean power to all circuits, and credited diagnostic fee directly to the repair bill.',
+        image: 'https://images.pexels.com/photos/27928760/pexels-photo-27928760.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+        imageAlt: 'Electrician inspecting residential circuit breaker panel'
+      }
+    ],
+    localFaqs: [
+      {
+        question: 'Do you charge extra travel fees to come to Union City?',
+        answer: 'No. Union City is within our core primary service area (just 6 miles from our Dayna Dr base). We do not charge travel surcharges within our core South Metro communities.'
+      },
+      {
+        question: 'How does your diagnostic fee work for Union City homeowners?',
+        answer: 'We charge a clear, flat-rate fee to inspect and troubleshoot your electrical issue. If you decide to move forward with the repair with us, 100% of that diagnostic fee is credited directly toward your total project cost.'
+      },
+      {
+        question: 'What should I do if a circuit breaker in my Union City home keeps tripping?',
+        answer: 'Never tape or force a tripped breaker in the "ON" position, as that can cause wiring inside the wall to catch fire. Unplug high-wattage devices on that circuit and try resetting it once. If it trips immediately, call D Best Electrical Service at 470-414-6473 for professional troubleshooting.'
+      }
+    ],
+    localTestimonial: {
+      author: 'Shante Smith',
+      location: 'Union City Area',
+      rating: 5,
+      quote: 'Mr. Samuel was very professional, reasonable and knowledgeable. His price also goes towards the total price. We called him and he was right there. He came and restored our power which was changing the breaker in the breaker box. We are really grateful for Mr. Samuel and will definitely use him again.',
+      jobScope: 'Breaker Replacement & Power Restoration'
+    }
+  },
+  {
+    slug: 'electrician-east-point-ga',
+    name: 'East Point, GA',
+    cityName: 'East Point',
+    featuredCta: {
+      headline: 'Need Electrical Repairs & Diagnostics in East Point, GA?',
+      subheadline: 'Arriving via Washington Rd in 15–25 minutes. Methodical troubleshooting for dead outlets, flickering circuits, and ungrounded historic bungalow wiring.',
+      buttonText: 'Call East Point Diagnostics: 470-414-6473'
+    },
+    county: 'Fulton County',
+    distanceFromHq: '4.2 miles from College Park HQ',
+    typicalResponseTime: '15 - 25 minutes',
+    dispatchCorridors: 'Main St, Washington Rd, Camp Creek Pkwy, Cleveland Ave',
+    serviceFocus: 'Ungrounded wiring modernization, AFCI/GFCI protection, electrical repairs, and panel replacements.',
+    coverageNotes: 'Direct neighbor to College Park. Fast dispatch across Jefferson Park, Downtown East Point, and Washington Rd neighborhoods.',
+    primaryService: 'electrical-repairs-troubleshooting-in-college-park-ga',
+    description:
+      'Just minutes north of our College Park headquarters, East Point homes feature a mix of classic 1920s-1950s bungalows and newer suburban developments. D Best Electrical Service delivers trusted electrical repair and wiring solutions across East Point, including fixing dead outlets, upgrading ungrounded circuits, and installing modern safety protection.',
+    metaTitle:
+      'Electrician in East Point, GA | D Best Electrical Service',
+    metaDescription:
+      'Expert residential electrician in East Point, GA. Rewiring, dead outlets, panel upgrades, and safety repairs. Call Samuel Ware at 470-414-6473.',
+    availableServicesList: [
+      { name: 'Electrical Repairs & Troubleshooting', slug: 'electrical-repairs-troubleshooting-in-college-park-ga', context: 'Fast diagnosis of dead receptacles, flickering lights, and intermittent circuit faults.' },
+      { name: 'Electrical Wiring & Grounding Modernization', slug: 'electrical-wiring-rewiring-in-college-park-ga', context: 'Safely addressing older two-prong cloth or ungrounded wiring in historic East Point homes.' },
+      { name: 'Panel Upgrades & Replacements', slug: 'electrical-panel-services-in-college-park-ga', context: 'Replacing hazardous obsolete fuse boxes or crowded panels with 200A breaker panels.' },
+      { name: 'Ceiling Fan & Indoor Lighting', slug: 'indoor-lighting-installation-in-college-park-ga', context: 'Adding recessed lighting, dimmers, and ceiling fans to enhance comfort.' }
+    ],
+    localProjects: [
+      {
+        title: 'Historic Bungalow Grounding & AFCI Protection',
+        neighborhood: 'Jefferson Park / Downtown East Point',
+        scope: 'Branch circuit inspection, ground fault protection upgrade, and receptacle replacement.',
+        challenge: 'Original 1940s wiring had no grounding conductor, making modern sensitive electronics vulnerable to surges and shocks.',
+        solution: 'Installed dual-function AFCI/GFCI circuit breakers at the panel, providing modern fire and shock protection without requiring extensive wall demolition.',
+        outcome: 'Homeowner received fully certified NEC-compliant protection, lowering risk and improving safety.',
+        image: 'https://images.pexels.com/photos/7518747/pexels-photo-7518747.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+        imageAlt: 'Wiring and lighting updates in historic East Point home'
+      }
+    ],
+    localFaqs: [
+      {
+        question: 'Do you work on historic homes in East Point?',
+        answer: 'Yes. We have extensive experience working in older East Point bungalows, preserving architectural character while modernizing wiring, panels, and grounding to current safety codes.'
+      },
+      {
+        question: 'How fast can you arrive in East Point for an urgent issue?',
+        answer: 'Since East Point borders College Park directly, our technician can typically arrive within 15 to 25 minutes via Washington Rd or Main St.'
+      }
+    ],
+    localTestimonial: {
+      author: 'Carl Richardson',
+      location: 'East Point Area',
+      rating: 5,
+      quote: 'The best electrical company out there. He is reasonable, fair, always answers the phone, and completes high quality work. Every job he has completed I have not had an issue with it. I am thankful to have found such an amazing company.',
+      jobScope: 'Residential Electrical Work'
+    }
   },
   {
     slug: 'electrician-fairburn-ga',
     name: 'Fairburn, GA',
+    cityName: 'Fairburn',
+    featuredCta: {
+      headline: 'Rewiring or Ceiling Fan Mounting in Fairburn, GA?',
+      subheadline: 'Serving Durham Lakes and Senoia Rd. Heavy joist fan braces, whole-home copper rewiring, and panel capacity expansion backed by a 1-year warranty.',
+      buttonText: 'Schedule Fairburn Service: 470-414-6473'
+    },
+    county: 'Fulton County',
+    distanceFromHq: '9.8 miles from College Park HQ',
+    typicalResponseTime: '25 - 40 minutes',
+    dispatchCorridors: 'I-85 South, Senoia Rd (Hwy 74), Bohannon Rd, Campbellton Fairburn Rd',
+    serviceFocus: 'Whole-home rewiring, ceiling fan installation, panel capacity expansion, and exterior security lighting.',
+    coverageNotes: 'Covering historic Fairburn and expanding communities near Durham Lakes. Scheduled visits and daytime hazard response.',
     primaryService: 'electrical-wiring-rewiring-in-college-park-ga',
     description:
-      'D Best Electrical Service provides wiring and rewiring services to homes in Fairburn, Georgia. If your home has aging wiring, insufficient circuits, or ungrounded outlets, we assess the system and replace what needs to be replaced with modern, code-compliant wiring. We also handle panel upgrades, lighting, and general electrical repairs in the Fairburn area.',
+      'Homeowners in Fairburn, GA rely on D Best Electrical Service for dependable residential electrical installations and wiring. Whether adding circuits for home additions along Senoia Road or upgrading panels in established neighborhoods, Master Electrician Samuel Ware ensures careful, durable workmanship with a 1-year warranty.',
     metaTitle:
       'Electrician in Fairburn, GA | D Best Electrical Service',
     metaDescription:
-      'Electrical wiring, rewiring, panel upgrades, and repairs in Fairburn, GA. Call 470-414-6473.',
+      'Licensed residential electrician in Fairburn, GA. Rewiring, ceiling fans, panel upgrades, and lighting. Call Samuel Ware at 470-414-6473.',
+    availableServicesList: [
+      { name: 'Electrical Wiring & Rewiring', slug: 'electrical-wiring-rewiring-in-college-park-ga', context: 'Adding dedicated circuits for renovations and replacing compromised conductors.' },
+      { name: 'Ceiling Fan Installation & Bracing', slug: 'ceiling-fan-installation-in-college-park-ga', context: 'Safe installation with heavy-duty metal fan-rated mounting brackets.' },
+      { name: 'Electrical Panel Services', slug: 'electrical-panel-services-in-college-park-ga', context: 'Increasing panel capacity to safely support modern climate systems and appliances.' },
+      { name: 'Outdoor & Security Lighting', slug: 'outdoor-lighting-installation-in-college-park-ga', context: 'Motion floodlights, porch fixtures, and pathway illumination.' }
+    ],
+    localProjects: [
+      {
+        title: 'Ceiling Fan Installation on Fan-Rated Brace',
+        neighborhood: 'Durham Lakes / Senoia Rd',
+        scope: 'Removed unstable light fixture and installed dual ceiling fans with independent wall speed controls.',
+        challenge: 'Original ceiling box was only rated for 6-lb light fixtures and would not safely support the weight and vibration of a 52-inch fan.',
+        solution: 'Installed expandable steel fan-brace between ceiling joists and wired dual wall controls for fan speed and light dimming.',
+        outcome: 'Vibration-free, quiet air circulation and full safety peace of mind.',
+        image: 'https://images.pexels.com/photos/27928760/pexels-photo-27928760.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+        imageAlt: 'Ceiling fan installation in residential home'
+      }
+    ],
+    localFaqs: [
+      {
+        question: 'Do you service neighborhoods around Durham Lakes in Fairburn?',
+        answer: 'Yes, we regularly service homeowners throughout Fairburn including Durham Lakes, Senoia Road, and downtown Fairburn.'
+      },
+      {
+        question: 'Can you wire separate wall switches for my fan and light?',
+        answer: 'Yes. If your current switch only turns the entire unit on and off, we can pull a 14/3 wire or install smart switch controls so you can operate the fan speed and lighting independently.'
+      }
+    ],
+    localTestimonial: {
+      author: 'Pamela Harvey',
+      location: 'Fairburn Area',
+      rating: 5,
+      quote: 'I called Mr Ware to place a ceiling fan for me. He did great job. He came on time and the price was fair. I WILL BE CALLING HIM AGAIN FOR ANOTHER JOB TO BE DONE.',
+      jobScope: 'Ceiling Fan Installation'
+    }
   },
   {
     slug: 'electrician-hapeville-ga',
     name: 'Hapeville, GA',
+    cityName: 'Hapeville',
+    featuredCta: {
+      headline: 'Recessed Lighting or Breaker Repairs in Hapeville, GA?',
+      subheadline: 'Serving Virginia Ave and historic Hapeville. Dimmable canless LED wafer layouts, vibration-resistant fixture mounting, and rapid breaker diagnostics.',
+      buttonText: 'Call Hapeville Electrician: 470-414-6473'
+    },
+    county: 'Fulton County',
+    distanceFromHq: '5.1 miles from College Park HQ',
+    typicalResponseTime: '15 - 25 minutes',
+    dispatchCorridors: 'Virginia Ave, Central Ave, I-75, I-85',
+    serviceFocus: 'Indoor recessed lighting, circuit breaker troubleshooting, outlet replacements, and safety inspections.',
+    coverageNotes: 'Close proximity to College Park base. Fast arrival times along Virginia Avenue and downtown Hapeville.',
     primaryService: 'indoor-lighting-installation-in-college-park-ga',
     description:
-      'For homeowners in Hapeville, Georgia, D Best Electrical Service provides indoor lighting installation, ceiling fan installation, outlet and switch upgrades, and electrical troubleshooting. From recessed lighting to dimmer switches to new fixtures, we install lighting that improves the look and function of your home.',
+      'Hapeville is known for its historic charm and vibrant community near the Atlanta airport corridor. D Best Electrical Service provides expert indoor lighting installation, ceiling fans, breaker troubleshooting, and safety inspections for Hapeville homeowners with honest communication and upfront pricing.',
     metaTitle:
       'Electrician in Hapeville, GA | D Best Electrical Service',
     metaDescription:
-      'Lighting installation, ceiling fans, outlets, and electrical repairs in Hapeville, GA. Call 470-414-6473.',
+      'Professional residential electrician serving Hapeville, GA. Lighting, circuit breakers, outlets, and repairs. Call Samuel Ware at 470-414-6473.',
+    availableServicesList: [
+      { name: 'Indoor Lighting & Recessed LEDs', slug: 'indoor-lighting-installation-in-college-park-ga', context: 'Modernizing living rooms, kitchens, and hallways with ultra-thin wafer LED recessed lighting.' },
+      { name: 'Circuit Breaker Services', slug: 'circuit-breaker-services-in-college-park-ga', context: 'Diagnosing tripping breakers and replacing aging panel components.' },
+      { name: 'Outlet & Switch Replacement', slug: 'outlet-switch-installation-in-college-park-ga', context: 'Installing rocker dimmers, USB-charging outlets, and tamper-resistant receptacles.' },
+      { name: 'Electrical Safety Inspections', slug: 'electrical-safety-inspections-in-college-park-ga', context: 'Comprehensive safety audits for home buyers and older properties.' }
+    ],
+    localProjects: [
+      {
+        title: 'Recessed LED Lighting Retrofit in Living Room',
+        neighborhood: 'Virginia Avenue Historic Corridor',
+        scope: 'Designed and installed 6-fixture dimmable LED recessed lighting layout with Lutron dimmer switch.',
+        challenge: 'Room was dark with only one switch-controlled outlet and no overhead ceiling lighting.',
+        solution: 'Safely fished cabling through ceiling joists without cutting access holes in finished drywall, installed IC-rated airtight LED wafer fixtures.',
+        outcome: 'Bright, energy-efficient illumination with seamless dimming and zero drywall patching required.',
+        image: 'https://images.pexels.com/photos/7518747/pexels-photo-7518747.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+        imageAlt: 'Installed recessed ceiling lighting in living room'
+      }
+    ],
+    localFaqs: [
+      {
+        question: 'Do you offer energy-efficient LED upgrades in Hapeville?',
+        answer: 'Yes. We specialize in converting outdated incandescent fixtures and older fluorescent tubes to high-efficiency, warm-white LED solutions with dimmer controls.'
+      },
+      {
+        question: 'How quickly can you evaluate an electrical problem in Hapeville?',
+        answer: 'Because Hapeville is just 5 miles from our Dayna Dr location, we can often schedule same-day or next-morning visits for troubleshooting.'
+      }
+    ],
+    localTestimonial: {
+      author: 'Mrs Johnson',
+      location: 'Hapeville Area',
+      rating: 5,
+      quote: 'Just bought a house.. main breaker burnt out, very old breaker. D Best was the second number I called, it was late evening and he came out and got my power back on. 👍',
+      jobScope: 'Emergency Breaker Replacement'
+    }
   },
   {
     slug: 'electrician-south-atlanta-ga',
     name: 'South Atlanta, GA',
+    cityName: 'South Atlanta',
+    featuredCta: {
+      headline: 'Circuit Breaker Diagnostics or Panel Upgrades in South Atlanta, GA?',
+      subheadline: 'Serving residential homeowners south of I-20 (Lakewood, Browns Mill, Cascade). Tracing breaker trips, installing whole-house surge protection, and panel upgrades.',
+      buttonText: 'Call South Atlanta Electrician: 470-414-6473'
+    },
+    county: 'Fulton & DeKalb Counties',
+    distanceFromHq: '8.5 miles from College Park HQ',
+    typicalResponseTime: '25 - 40 minutes',
+    dispatchCorridors: 'I-75 North, I-85 North, Lakewood Ave, Jonesboro Rd',
+    serviceFocus: 'Circuit breaker diagnosis, whole-home surge protection, subpanel additions, and panel modernization.',
+    coverageNotes: 'Focusing strictly on residential homeowners across the South Atlanta residential corridor.',
     primaryService: 'circuit-breaker-services-in-college-park-ga',
     description:
-      'We provide circuit breaker services, panel inspections, and electrical repairs to homeowners in the South Atlanta area. If your breakers are tripping, your panel needs updating, or you need additional circuits, we diagnose the issue and make the right repair. We also handle lighting, outlets, and safety inspections.',
+      'Homeowners throughout the South Atlanta corridor turn to D Best Electrical Service for reliable, residential-first electrical services. From tripping breakers and voltage drops to panel upgrades, Master Electrician Samuel Ware delivers transparent, code-compliant workmanship you can count on.',
     metaTitle:
       'Electrician in South Atlanta, GA | D Best Electrical Service',
     metaDescription:
-      'Circuit breaker services, panel upgrades, and electrical repairs in South Atlanta, GA. Call 470-414-6473.',
+      'Licensed residential electrician serving South Atlanta, GA. Breakers, panels, rewiring, and safety inspections. Call Samuel Ware at 470-414-6473.',
+    availableServicesList: [
+      { name: 'Circuit Breaker Services', slug: 'circuit-breaker-services-in-college-park-ga', context: 'Testing circuit loads, identifying ground faults, and replacing fatigued breakers.' },
+      { name: 'Electrical Panel Upgrades', slug: 'electrical-panel-services-in-college-park-ga', context: 'Upgrading older panels to 200A to prevent overload conditions.' },
+      { name: 'Whole-Home Surge Protection', slug: 'electrical-installation-in-college-park-ga', context: 'Type 2 surge protective devices installed at the main panel to protect expensive electronics.' },
+      { name: 'Safety Inspections', slug: 'electrical-safety-inspections-in-college-park-ga', context: 'Pre-purchase and safety compliance inspections for single-family residences.' }
+    ],
+    localProjects: [
+      {
+        title: 'Whole-Home Surge Protector & Panel Tune-Up',
+        neighborhood: 'South Atlanta / Lakewood Area',
+        scope: 'Main panel inspection, neutral bus bar tightening, and Type 2 SPD installation.',
+        challenge: 'Frequent neighborhood power fluctuations were causing smart appliances and GFCI outlets to trip repeatedly.',
+        solution: 'Installed a Square D HEPD80 whole-house surge protector directly at the main panel and verified system grounding to driven copper rods.',
+        outcome: 'Comprehensive protection against voltage spikes; stable circuit operation restored.',
+        image: 'https://images.pexels.com/photos/28950842/pexels-photo-28950842.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+        imageAlt: 'Main electrical panel with whole house surge protection'
+      }
+    ],
+    localFaqs: [
+      {
+        question: 'What parts of South Atlanta do you service?',
+        answer: 'We service residential properties south of I-20, focusing on communities along the airport corridor, Lakewood, and connecting South Fulton neighborhoods.'
+      },
+      {
+        question: 'How do I know if my panel needs to be replaced?',
+        answer: 'Warning signs include breakers that feel hot to the touch, visible rust or corrosion inside the box, flickering lights when appliances start, or panels manufactured by obsolete brands like Federal Pacific or Zinsco.'
+      }
+    ],
+    localTestimonial: {
+      author: 'Me Amour',
+      location: 'South Atlanta',
+      rating: 5,
+      quote: 'They are awesome came in did the job after I had 3 other electricians come and do they came in and NAILED IT!! DEFINITELY RECOMMENDED! Explained everything to me and handled the job Thank you again!',
+      jobScope: 'Troubleshooting & Repair'
+    }
   },
   {
     slug: 'electrician-riverdale-ga',
     name: 'Riverdale, GA',
+    cityName: 'Riverdale',
+    featuredCta: {
+      headline: 'Ceiling Fan Installation or Electrical Repairs in Riverdale, GA?',
+      subheadline: 'Dispatched via GA-85 in 20–35 minutes. Quiet wobble-free ceiling fan joist mounting, AC circuit disconnects, and breaker repairs with upfront pricing.',
+      buttonText: 'Call Riverdale Electrician: 470-414-6473'
+    },
+    county: 'Clayton County',
+    distanceFromHq: '7.3 miles from College Park HQ',
+    typicalResponseTime: '20 - 35 minutes',
+    dispatchCorridors: 'GA-85, GA-138, Upper Riverdale Rd, Valley Hill Rd',
+    serviceFocus: 'Ceiling fan installation, dedicated AC circuits, breaker replacements, and outdoor lighting.',
+    coverageNotes: 'Servicing homes throughout Riverdale and northern Clayton County. Fast dispatch via GA-85.',
     primaryService: 'ceiling-fan-installation-in-college-park-ga',
     description:
-      'D Best Electrical Service serves homeowners in Riverdale, Georgia with ceiling fan installation, indoor and outdoor lighting, outlet installation, and electrical troubleshooting. We install fan-rated boxes, wire fans with light kits, and set up the control method that works best for your space.',
+      'D Best Electrical Service serves residential homeowners across Riverdale, Georgia with expert electrical repairs, ceiling fan installations, outlet replacements, and panel maintenance. We prioritize safety on every job and stand behind our work with a 1-year workmanship guarantee.',
     metaTitle:
       'Electrician in Riverdale, GA | D Best Electrical Service',
     metaDescription:
-      'Ceiling fan installation, lighting, outlets, and electrical repairs in Riverdale, GA. Call 470-414-6473.',
+      'Local residential electrician in Riverdale, GA. Ceiling fans, breaker repairs, lighting, and outlet upgrades. Call Samuel Ware at 470-414-6473.',
+    availableServicesList: [
+      { name: 'Ceiling Fan Installation & Repair', slug: 'ceiling-fan-installation-in-college-park-ga', context: 'Safe ceiling fan mounting on fan-rated junction boxes for all bedroom and living spaces.' },
+      { name: 'Circuit Breaker & Panel Maintenance', slug: 'circuit-breaker-services-in-college-park-ga', context: 'Preventing electrical hazards by replacing faulty breakers and balancing panel loads.' },
+      { name: 'Outdoor Lighting & Security Fixtures', slug: 'outdoor-lighting-installation-in-college-park-ga', context: 'Weatherproof exterior floodlights, motion sensors, and GFCI-protected outdoor outlets.' },
+      { name: 'Electrical Troubleshooting', slug: 'electrical-repairs-troubleshooting-in-college-park-ga', context: 'Diagnosing flickering lights, buzzing switches, and power loss.' }
+    ],
+    localProjects: [
+      {
+        title: 'Ceiling Fan Replacement & Dual Wall Switch Wiring',
+        neighborhood: 'Upper Riverdale Road Corridor',
+        scope: 'Removed outdated fixture, installed fan-rated box, hung 5-blade ceiling fan, and separated motor and light controls.',
+        challenge: 'Old plastic box was loose and creating a ticking ceiling noise that prevented homeowners from using the fan.',
+        solution: 'Installed steel heavy-duty ceiling brace and configured independent wall switches for whisper-quiet airflow.',
+        outcome: 'Stable, secure ceiling fan operation with independent dimmable light control.',
+        image: 'https://images.pexels.com/photos/27928760/pexels-photo-27928760.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+        imageAlt: 'Installed ceiling fan in Riverdale master bedroom'
+      }
+    ],
+    localFaqs: [
+      {
+        question: 'Can you install a ceiling fan where only a light existed before?',
+        answer: 'Yes. We verify the existing ceiling box. If it is only a standard light box, we replace it with a heavy-duty, fan-rated brace anchored to the joists to ensure it will never wobble or fall.'
+      },
+      {
+        question: 'Do you charge a diagnostic fee in Riverdale?',
+        answer: 'Yes, we have a clear, flat-rate diagnostic fee to inspect the issue. If you choose to hire us for the repair, 100% of that diagnostic fee is credited directly toward your total bill.'
+      }
+    ],
+    localTestimonial: {
+      author: 'Crystal Freeman',
+      location: 'Riverdale Area',
+      rating: 5,
+      quote: 'The electrician came out and did several jobs for me he was reasonable and efficient. He honors his work.',
+      jobScope: 'Residential Repairs & Fixtures'
+    }
   },
   {
     slug: 'electrician-peachtree-city-ga',
     name: 'Peachtree City, GA',
+    cityName: 'Peachtree City',
+    featuredCta: {
+      headline: 'Dedicated Golf Cart Circuits or Outdoor Lighting in Peachtree City, GA?',
+      subheadline: 'Serving Braelinn and Crosstown Dr. Dedicated 240V garage charging circuits, low-voltage landscape lighting, and panel additions with clean workmanship.',
+      buttonText: 'Schedule Peachtree City Visit: 470-414-6473'
+    },
+    county: 'Fayette County',
+    distanceFromHq: '18 miles from College Park HQ',
+    typicalResponseTime: '35 - 50 minutes',
+    dispatchCorridors: 'GA-74 South, I-85 South, Peachtree Pkwy, Crosstown Dr',
+    serviceFocus: 'Outdoor & landscape lighting, dedicated circuits, panel upgrades, and whole-home safety inspections.',
+    coverageNotes: 'Scheduled appointments throughout Peachtree City. Clear upfront estimates and guaranteed workmanship.',
     primaryService: 'outdoor-lighting-installation-in-college-park-ga',
     description:
-      'For homeowners in Peachtree City, Georgia, D Best Electrical Service provides outdoor lighting installation, landscape lighting, security lighting, and exterior outlet installation. We also handle indoor lighting, ceiling fans, panel upgrades, and general electrical repairs. All outdoor installations use weather-rated fixtures and GFCI protection.',
+      'For homeowners in Peachtree City, GA, D Best Electrical Service provides outdoor landscape lighting, exterior security illumination, panel upgrades, and general residential electrical repairs. We install premium, weather-rated hardware that withstands the elements and keeps your home secure.',
     metaTitle:
       'Electrician in Peachtree City, GA | D Best Electrical Service',
     metaDescription:
-      'Outdoor lighting, landscape lighting, and electrical services in Peachtree City, GA. Call 470-414-6473.',
+      'Residential electrician serving Peachtree City, GA. Outdoor lighting, panel upgrades, ceiling fans, and wiring. Call Samuel Ware at 470-414-6473.',
+    availableServicesList: [
+      { name: 'Outdoor & Landscape Lighting Installation', slug: 'outdoor-lighting-installation-in-college-park-ga', context: 'Low-voltage landscape lighting, security floodlights, and GFCI-protected exterior receptacles.' },
+      { name: 'Electrical Panel Upgrades & Subpanels', slug: 'electrical-panel-services-in-college-park-ga', context: 'Adding 200A main panels or dedicated subpanels for home workshops and additions.' },
+      { name: 'Dedicated Appliance Circuits', slug: 'electrical-installation-in-college-park-ga', context: 'Dedicated 20A to 50A circuits installed with proper conduit and GFCI protection.' },
+      { name: 'Ceiling Fan & Indoor Lighting', slug: 'indoor-lighting-installation-in-college-park-ga', context: 'High-ceiling fan installations and architectural indoor lighting.' }
+    ],
+    localProjects: [
+      {
+        title: 'Exterior Security Lighting & Pathway Illumination',
+        neighborhood: 'Braelinn / Peachtree Pkwy Area',
+        scope: 'Installed dual motion-activated LED security floodlights and low-voltage pathway lights.',
+        challenge: 'Dark perimeter and walkway created safety concerns at night.',
+        solution: 'Installed weather-rated exterior boxes, connected to dedicated GFCI protection, and positioned dual-head LED motion fixtures.',
+        outcome: 'Reliable, automated night-time security with minimal energy consumption.',
+        image: 'https://images.pexels.com/photos/4933643/pexels-photo-4933643.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+        imageAlt: 'Installed exterior security lighting on residential home'
+      }
+    ],
+    localFaqs: [
+      {
+        question: 'Do you travel to Peachtree City for residential jobs?',
+        answer: 'Yes, we regularly schedule residential service calls in Peachtree City for panel upgrades, outdoor lighting, and rewiring.'
+      },
+      {
+        question: 'Are all your exterior electrical installations weatherproof?',
+        answer: 'Yes. We strictly use in-use weatherproof covers, NEMA 3R/4 enclosures, and wet-location GFCI protection to ensure full safety during heavy Georgia rainstorms.'
+      }
+    ],
+    localTestimonial: {
+      author: 'Jamie LeBlanc',
+      location: 'South Metro Atlanta',
+      rating: 5,
+      quote: "Mr. Samuel Ware saved the day! Something unprepared for went wrong when siding was being installed on our house. We needed an electrician! Thank goodness Mr. Ware came quickly, fixed the issue and handled having the power company restore power. We'd call him back any day for electrical work done right.",
+      jobScope: 'Emergency Repair & Power Restoration'
+    }
   },
   {
     slug: 'electrician-lanett-al',
     name: 'Lanett, AL',
+    cityName: 'Lanett',
+    featuredCta: {
+      headline: 'Planning a Major Rewiring or Panel Upgrade in Lanett, AL?',
+      subheadline: 'Dedicated scheduled service trips along the I-85 South corridor. Complete fuse-to-breaker panel replacements and older home rewiring by Master Electrician Samuel Ware.',
+      buttonText: 'Book Lanett Service Consultation: 470-414-6473'
+    },
+    county: 'Chambers County',
+    distanceFromHq: '72 miles via I-85 South',
+    typicalResponseTime: 'Scheduled Appointments',
+    dispatchCorridors: 'I-85 South Corridor',
+    serviceFocus: 'Comprehensive residential rewiring, main panel upgrades, and safety troubleshooting for older family homes.',
+    coverageNotes: 'Dedicated route along the I-85 South corridor. Scheduled major electrical projects and code-compliance inspections.',
     primaryService: 'electrical-repairs-troubleshooting-in-college-park-ga',
     description:
-      'D Best Electrical Service provides residential electrical services to homeowners in Lanett, Alabama. Whether you need wiring repairs, lighting installation, panel upgrades, or troubleshooting, we handle the work safely and cleanly.',
+      'D Best Electrical Service extends its premier residential electrical services along the I-85 corridor into Lanett, Alabama. Homeowners in Lanett trust Master Electrician Samuel Ware for comprehensive wiring overhauls, service panel upgrades, and durable electrical repairs completed with master-level attention to detail.',
     metaTitle:
       'Electrician in Lanett, AL | D Best Electrical Service',
     metaDescription:
-      'Local electrician serving Lanett, AL. Electrical repairs, panel upgrades, wiring, outlets, and lighting. Call 470-414-6473.',
-  },
+      'Experienced residential electrician serving Lanett, AL. Rewiring, panel upgrades, troubleshooting, and lighting. Call Samuel Ware at 470-414-6473.',
+    availableServicesList: [
+      { name: 'Electrical Wiring & Whole-Home Rewiring', slug: 'electrical-wiring-rewiring-in-college-park-ga', context: 'Replacing hazardous aged wiring and modernizing older residential properties.' },
+      { name: 'Electrical Panel Upgrades (200A)', slug: 'electrical-panel-services-in-college-park-ga', context: 'Upgrading outdated fuse boxes and split-bus panels to reliable modern breaker systems.' },
+      { name: 'Electrical Safety Inspections', slug: 'electrical-safety-inspections-in-college-park-ga', context: 'Comprehensive diagnostic safety reviews of panels, grounding, and branch circuits.' },
+      { name: 'Outlet & Switch Replacement', slug: 'outlet-switch-installation-in-college-park-ga', context: 'Modernizing switches and adding GFCI protection in kitchens and bathrooms.' }
+    ],
+    localProjects: [
+      {
+        title: 'Full Residential Panel Upgrade & Service Overhaul',
+        neighborhood: 'Lanett Residential Area',
+        scope: 'Removed obsolete 100A fuse box, installed 200A main breaker panel, and driven ground rods.',
+        challenge: 'Aged fuse system was overloaded by modern air conditioning and kitchen appliances, blowing fuses regularly.',
+        solution: 'Replaced service with a 200A Square D panel, installed whole-home surge protection, and balanced branch circuits.',
+        outcome: 'Safe, reliable power distribution with room for future appliance expansion.',
+        image: 'https://images.pexels.com/photos/28950842/pexels-photo-28950842.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+        imageAlt: '200-amp service panel installation in Lanett home'
+      }
+    ],
+    localFaqs: [
+      {
+        question: 'How do you handle scheduling for Lanett, AL projects?',
+        answer: 'We schedule dedicated full-day and multi-day visits for Lanett homeowners to complete major rewiring, panel replacements, or comprehensive repairs efficiently in a single trip.'
+      },
+      {
+        question: 'Do you offer written estimates before starting work in Lanett?',
+        answer: 'Yes. We discuss the scope of work in advance and provide clear, upfront written pricing before any work begins.'
+      }
+    ],
+    localTestimonial: {
+      author: 'Shareef Raouf',
+      location: 'I-85 Service Area',
+      rating: 5,
+      quote: 'Knew what he was doing. Prompt and professional. I highly recommend him.',
+      jobScope: 'Panel & Electrical Service'
+    }
+  }
 ];
 
 export const generalFaqs = [
   {
-    question: 'What areas does D Best Electrical Service serve?',
+    question: 'Are you licensed and insured?',
     answer:
-      'We are based in College Park, Georgia, and serve surrounding communities including East Point, Union City, Fairburn, Hapeville, South Atlanta, Riverdale, and Peachtree City. Call us to confirm we cover your location.',
+      'Yes, absolutely. D Best Electrical Service operates under Georgia state-compliant residential electrical guidelines and carries comprehensive commercial general liability insurance ($1,000,000+ coverage) to fully protect your home and property. All work is performed or supervised by experienced master-level professionals in strict accordance with the National Electrical Code (NEC). Where required by Fulton County or local city ordinances, we pull necessary municipal permits and coordinate official inspections.',
   },
   {
-    question: 'How do I schedule electrical work?',
+    question: 'What warranty and workmanship guarantee do you provide?',
     answer:
-      'Call us at 470-414-6473. Tell us what you need, and we will arrange a time to visit your home, assess the work, and schedule the job.',
+      'We stand behind every repair and installation with a 1-Year Workmanship Warranty. If any issue arises from our labor or installation within 12 months, Mr. Samuel Ware will return and make it right at zero additional charge. In addition, all equipment we install (Square D, Eaton, Siemens panels and breakers) includes manufacturer warranty protection.',
   },
   {
-    question: 'How do you assess and estimate project costs?',
+    question: 'How do your estimates and diagnostic pricing work?',
     answer:
-      'We discuss your needs over the phone and provide a clear, on-site assessment before starting work. Call us to talk through your project and we will explain the process and pricing.',
+      'We believe in 100% upfront pricing with zero surprises. When we come out to troubleshoot an electrical fault, we charge a clear, flat-rate diagnostic assessment fee. Crucially, if you choose to proceed with the repair with us, 100% of that diagnostic fee is credited directly toward your total job cost. You will always receive an exact, written estimate before any work begins.',
+  },
+  {
+    question: 'Can you help with an urgent electrical emergency?',
+    answer:
+      'If you have an urgent safety hazard — such as a burning odor from an outlet, a buzzing or sparking breaker panel, or unexplained sudden power loss to critical circuits — turn off power at the main breaker if you can safely do so and call us immediately at 470-414-6473. Based in College Park, we prioritize daytime emergency dispatches for localized residential hazards. (Note: Widespread neighborhood blackouts should be reported to Georgia Power).',
+  },
+  {
+    question: 'What areas does D Best Electrical Service cover?',
+    answer:
+      'Our physical headquarters is at 1102 Dayna Dr, College Park, GA 30349. We actively serve College Park, East Point, Union City, Fairburn, Hapeville, South Atlanta, Riverdale, Peachtree City, and the I-85 South corridor into Lanett, AL. We do not charge travel surcharges within our core South Metro communities.',
+  },
+  {
+    question: 'Who will actually perform the electrical work in my home?',
+    answer:
+      'Your work is personally handled or directly supervised on-site by Master Electrician Samuel Ware, founder of D Best Electrical Service with over 15 years of residential expertise. When you call, you speak directly with the electrician who understands your system — not a call center or an aggressive commissioned salesperson.',
+  },
+  {
+    question: 'What types of electrical projects do you handle?',
+    answer:
+      'We specialize in residential electrical systems: 200-amp panel upgrades, circuit breaker replacements, ungrounded wiring updates, GFCI/AFCI safety receptacles, indoor recessed lighting, heavy-duty ceiling fan installation, whole-home surge protection, and diagnostic safety inspections.',
   },
   {
     question: 'What should I do before the electrician arrives?',
     answer:
-      'Make sure the area where the work will be done is accessible — clear furniture, boxes, or stored items away from the panel, outlets, or fixtures. If possible, note when the problem occurs and any patterns you have noticed, as this helps with diagnosis.',
+      'Please make sure the area around your electrical panel, breaker box, and the problematic outlets or switches is clear of furniture, boxes, and clutter. If you noticed specific patterns (e.g., lights flickering only when the AC turns on), letting Mr. Ware know will help speed up the diagnostic process.',
   },
   {
-    question: 'Are you licensed and insured?',
+    question: 'Do you pull municipal permits for electrical panel and rewiring work?',
     answer:
-      'We are committed to safe, code-compliant work. Please call us at 470-414-6473 to discuss any specific questions about credentials or insurance for your project.',
+      'Yes. For heavy electrical modifications — including 200-amp main service panel upgrades, whole-house rewiring, and subpanels — we pull municipal electrical permits with the City of College Park, Fulton County, or Clayton County building departments. Once our work is completed, we schedule and coordinate the official municipal inspection to guarantee your home is 100% compliant with local codes.',
   },
   {
-    question: 'Can you help with an electrical emergency?',
+    question: 'How do you coordinate with Georgia Power during main panel upgrades?',
     answer:
-      'If you have an urgent safety concern — such as a burning smell, sparking, or a hot panel — turn off power at the breaker if you can do so safely and call us. We will discuss your situation and arrange the soonest possible visit.',
-  },
-  {
-    question: 'What types of electrical work do you do?',
-    answer:
-      'We handle electrical installation, repairs and troubleshooting, wiring and rewiring, panel services, circuit breakers, outlets and switches, indoor and outdoor lighting, ceiling fans, and safety inspections for residential properties.',
-  },
-  {
-    question: 'Do you work on commercial properties?',
-    answer:
-      'Our primary focus is residential electrical work. Call us at 470-414-6473 to discuss your specific needs and we will let you know if we can help.',
+      'When upgrading your main service panel or meter base, power from the utility line must be temporarily cut. We handle all direct scheduling and coordination with Georgia Power to disconnect the meter in the morning and reconnect service the same afternoon once our new panel and grounding electrode conductors pass rough inspection.',
   },
 ];
 

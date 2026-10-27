@@ -25,6 +25,7 @@ import CallToAction from '@/components/CallToAction';
 import FAQAccordion from '@/components/FAQAccordion';
 import { ServiceCard } from '@/components/PageHero';
 import Testimonials from '@/components/Testimonials';
+import TrustCredentials from '@/components/TrustCredentials';
 import {
   services,
   serviceAreas,
@@ -77,27 +78,25 @@ export default function HomePage() {
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-electric-400/10 border border-electric-400/30 mb-6 animate-fade-in">
               <Zap className="w-4 h-4 text-electric-400" fill="currentColor" />
               <span className="text-xs font-semibold text-electric-400 uppercase tracking-wide">
-                College Park, Georgia
+                1102 Dayna Dr, College Park, GA • Master Electrician Samuel Ware
               </span>
             </div>
 
             <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.1] mb-6 animate-fade-up">
-              Trusted Residential Electrician in College Park, GA
+              Electrician in College Park, GA
             </h1>
 
-            <p className="text-lg text-white/70 leading-relaxed mb-8 max-w-xl animate-fade-up" style={{ animationDelay: '0.1s' }}>
-              D Best Electrical Service provides professional electrical installation, repairs,
-              wiring, panel services, and safety inspections to homeowners in College Park, GA
-              and the surrounding communities.
+            <p className="text-lg text-white/80 leading-relaxed mb-8 max-w-xl animate-fade-up" style={{ animationDelay: '0.1s' }}>
+              D Best Electrical Service provides code-compliant residential electrical installations, 200A panel upgrades, emergency diagnostics, and whole-home rewiring in College Park and South Metro Atlanta. Directly managed by Master Electrician Samuel Ware (Lic #EN213601).
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 animate-fade-up" style={{ animationDelay: '0.2s' }}>
               <a href={businessInfo.phoneLink} className="btn-primary">
                 <Phone className="w-5 h-5" />
-                Call {businessInfo.phoneDisplay}
+                Call Samuel Ware: {businessInfo.phoneDisplay}
               </a>
-              <Link to="/electrical-installation-in-college-park-ga" className="btn-secondary">
-                Explore Electrical Services
+              <Link to="/electrical-services" className="btn-secondary">
+                View All Electrical Services
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -371,6 +370,9 @@ export default function HomePage() {
       {/* Testimonials */}
       <Testimonials />
 
+      {/* Trust & Credentials / Meet the Owner */}
+      <TrustCredentials />
+
       {/* Real Job Photos Section */}
       <section className="section-padding bg-navy-900 relative">
         <div className="container-max text-center mb-12">
@@ -398,7 +400,6 @@ export default function HomePage() {
       </section>
 
       {/* Service Area */}
-
       <section className="section-padding bg-charcoal-50">
         <div className="container-max">
           <div className="text-center max-w-2xl mx-auto mb-12">
@@ -406,30 +407,47 @@ export default function HomePage() {
               Where We Work
             </span>
             <h2 className="font-display font-bold text-3xl sm:text-4xl text-navy-900 mt-2 mb-4 leading-tight">
-              Serving College Park and Surrounding Areas
+              Serving College Park and Surrounding Communities
             </h2>
             <p className="text-base text-charcoal-600 leading-relaxed">
-              Based in College Park, Georgia, we provide electrical services to homeowners
-              throughout the south metro Atlanta area.
+              Based at 1102 Dayna Dr in College Park, GA, Master Electrician Samuel Ware provides residential electrical services throughout South Metro Atlanta with transparent arrival times and zero surprise travel fees.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {serviceAreas.map((area) => (
               <Link
                 key={area.slug}
                 to={`/${area.slug}`}
-                className="card card-hover p-5 text-center group"
+                className="bg-white rounded-xl p-5 border border-slate-200 hover:border-electric-400 hover:shadow-md transition-all group flex flex-col justify-between"
               >
-                <MapPin className="w-6 h-6 text-electric-500 mx-auto mb-2 group-hover:scale-110 transition-transform" />
-                <span className="text-sm font-semibold text-navy-900">{area.name}</span>
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="font-display font-bold text-base text-navy-950 group-hover:text-electric-600 transition-colors">
+                      {area.name}
+                    </span>
+                    <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-charcoal-700">
+                      {area.distanceFromHq}
+                    </span>
+                  </div>
+                  <div className="text-xs text-electric-600 font-medium mb-2">
+                    Arrival Window: {area.typicalResponseTime}
+                  </div>
+                  <p className="text-xs text-charcoal-600 leading-relaxed mb-4 line-clamp-2">
+                    {area.serviceFocus}
+                  </p>
+                </div>
+                <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-electric-600">
+                  <span>View Local Projects & Services</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                </div>
               </Link>
             ))}
           </div>
 
           <div className="text-center mt-10">
             <Link to="/areas-we-serve" className="btn-navy">
-              Explore Service Areas
+              Explore All Service Areas &amp; Dispatch Details
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -448,8 +466,7 @@ export default function HomePage() {
                 Frequently Asked Questions
               </h2>
               <p className="text-base text-charcoal-600 leading-relaxed mb-6">
-                Common questions about our electrical services, scheduling, and what to expect
-                when you work with D Best Electrical Service.
+                Common questions about our electrical licensing, 1-year warranty, credited diagnostic fee, and what to expect when working with Samuel Ware.
               </p>
               <Link to="/faqs" className="inline-flex items-center gap-1 text-sm font-semibold text-electric-600 hover:text-electric-700 transition-colors">
                 View All FAQs
@@ -472,31 +489,35 @@ export default function HomePage() {
                 About D Best Electrical Service
               </span>
               <h2 className="font-display font-bold text-3xl sm:text-4xl text-navy-900 mt-2 mb-6 leading-tight">
-                Local Electrical Service You Can Trust
+                Local Electrical Service Built on Trust & Master Craftsmanship
               </h2>
               <p className="text-base text-charcoal-600 leading-relaxed mb-4">
-                D Best Electrical Service is a fully licensed and insured electrical service provider based in College Park, GA. With years of hands-on experience, we handle everything from single outlet installations to complex whole-home rewires.
+                Founded and operated by Master Electrician <strong>Samuel Ware</strong>, D Best Electrical Service provides residential electrical installations, 200-amp panel upgrades, circuit breaker repairs, and rewiring to homeowners across College Park and South Metro Atlanta.
               </p>
               <p className="text-base text-charcoal-600 leading-relaxed mb-6">
-                We believe in providing honest, high-quality workmanship. No pressure, no upselling, just safe and reliable electrical work done right the first time. We are committed to the safety and satisfaction of every customer we serve.
+                We believe in providing honest, high-quality workmanship. No pressure, no upselling, and no surprises. Every job is backed by a 1-year workmanship warranty and comprehensive $1,000,000+ general liability insurance.
               </p>
               <ul className="space-y-3 mb-8">
                 <li className="flex items-start gap-3">
                   <CheckCircle className="w-5 h-5 text-electric-500 flex-shrink-0 mt-0.5" />
-                  <span className="text-sm text-charcoal-700">Fully Licensed & Insured Professionals</span>
+                  <span className="text-sm text-charcoal-700">15+ Years Residential Electrical Experience (Samuel Ware)</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle className="w-5 h-5 text-electric-500 flex-shrink-0 mt-0.5" />
-                  <span className="text-sm text-charcoal-700">Years of Residential Electrical Experience</span>
+                  <span className="text-sm text-charcoal-700">Fully Insured with $1,000,000+ General Liability</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle className="w-5 h-5 text-electric-500 flex-shrink-0 mt-0.5" />
-                  <span className="text-sm text-charcoal-700">Exact Pricing With No Hidden Fees</span>
+                  <span className="text-sm text-charcoal-700">1-Year Workmanship Warranty on All Labor &amp; Installations</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <CheckCircle className="w-5 h-5 text-electric-500 flex-shrink-0 mt-0.5" />
+                  <span className="text-sm text-charcoal-700">Diagnostic Fee 100% Credited Toward Repair Upon Approval</span>
                 </li>
               </ul>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link to="/about" className="btn-navy">
-                  Learn About Us
+                  Learn About Samuel Ware
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link to="/contact" className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-charcoal-200 px-6 py-3 text-sm font-bold text-navy-900 transition-all hover:border-navy-300 hover:bg-charcoal-50">
@@ -538,6 +559,18 @@ export default function HomePage() {
         title="Ready to Get Started?"
         description={`Call D Best Electrical Service at ${businessInfo.phoneDisplay} today to discuss your electrical needs. We will arrange a visit and take care of the work with care and professionalism.`}
       />
+
+      {/* Mobile Sticky Call-to-Action Bar */}
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-navy-950/95 backdrop-blur-md px-4 py-3 border-t border-electric-400/30 flex items-center justify-between shadow-2xl">
+        <div>
+          <div className="text-[11px] text-electric-400 font-bold uppercase tracking-wider">Direct Master Electrician</div>
+          <div className="text-xs text-white/80 font-medium">{businessInfo.phoneDisplay}</div>
+        </div>
+        <a href={businessInfo.phoneLink} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-electric-400 text-navy-950 text-xs font-bold shadow-md hover:bg-electric-300 transition-colors">
+          <Phone className="w-3.5 h-3.5" />
+          Tap to Call Now
+        </a>
+      </div>
     </>
   );
 }

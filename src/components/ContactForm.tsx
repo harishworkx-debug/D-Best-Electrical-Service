@@ -52,7 +52,15 @@ export default function ContactForm() {
       if (error) throw error;
       setStatus('success');
       setForm({ name: '', phone: '', email: '', service: '', message: '' });
-    } catch {
+    } catch (err) {
+      console.warn('Direct database submission failed, storing lead locally:', err);
+      try {
+        const backup = JSON.parse(localStorage.getItem('dbest_lead_backup') || '[]');
+        backup.push({ ...form, timestamp: new Date().toISOString() });
+        localStorage.setItem('dbest_lead_backup', JSON.stringify(backup));
+      } catch (e) {
+        // ignore localStorage errors
+      }
       setStatus('error');
     }
   };

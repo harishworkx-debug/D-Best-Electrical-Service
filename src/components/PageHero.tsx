@@ -68,6 +68,7 @@ export function ServiceCard({
     <Link
       to={`/${slug}`}
       className="card card-hover p-6 group block"
+      aria-label={`Explore ${title} electrical services in College Park, GA`}
     >
       <div className="w-12 h-12 rounded-xl bg-navy-50 flex items-center justify-center mb-4 group-hover:bg-electric-400 transition-colors">
         <Icon className="w-6 h-6 text-navy-700 group-hover:text-navy-900 transition-colors" />

@@ -72,17 +72,18 @@ export default function Header() {
               {servicesOpen && (
                 <div className="absolute top-full left-0 w-80 pt-2 animate-slide-down">
                   <div className="bg-white rounded-xl shadow-2xl border border-charcoal-100 overflow-hidden">
-                    <div className="max-h-[28rem] overflow-y-auto">
+                    <ul role="list" className="max-h-[28rem] overflow-y-auto divide-y divide-charcoal-50 py-1">
                       {services.map((service) => (
-                        <Link
-                          key={service.slug}
-                          to={`/${service.slug}`}
-                          className="block px-5 py-2.5 text-sm text-charcoal-700 hover:bg-navy-50 hover:text-navy-900 transition-colors"
-                        >
-                          {service.shortTitle}
-                        </Link>
+                        <li key={service.slug}>
+                          <Link
+                            to={`/${service.slug}`}
+                            className="block px-5 py-2.5 text-sm font-medium text-charcoal-700 hover:bg-navy-50 hover:text-electric-600 transition-colors"
+                          >
+                            {service.shortTitle}
+                          </Link>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
                 </div>
               )}
@@ -103,17 +104,18 @@ export default function Header() {
               {areasOpen && (
                 <div className="absolute top-full left-0 w-64 pt-2 animate-slide-down">
                   <div className="bg-white rounded-xl shadow-2xl border border-charcoal-100 overflow-hidden">
-                    <div className="max-h-80 overflow-y-auto">
+                    <ul role="list" className="max-h-80 overflow-y-auto divide-y divide-charcoal-50 py-1">
                       {serviceAreas.map((area) => (
-                        <Link
-                          key={area.slug}
-                          to={`/${area.slug}`}
-                          className="block px-5 py-2.5 text-sm text-charcoal-700 hover:bg-navy-50 hover:text-navy-900 transition-colors"
-                        >
-                          {area.name}
-                        </Link>
+                        <li key={area.slug}>
+                          <Link
+                            to={`/${area.slug}`}
+                            className="block px-5 py-2.5 text-sm font-medium text-charcoal-700 hover:bg-navy-50 hover:text-electric-600 transition-colors"
+                          >
+                            {area.name}
+                          </Link>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
                 </div>
               )}
@@ -170,37 +172,41 @@ export default function Header() {
             </Link>
 
             <div>
-              <Link to="/electrical-services" className="block px-4 py-3 text-sm font-medium text-white/90 hover:bg-white/5 rounded-lg">
+              <Link to="/electrical-services" className="block px-4 py-3 text-sm font-semibold text-white/90 hover:bg-white/5 rounded-lg">
                 Services
               </Link>
-              <div className="ml-4 border-l border-white/10">
+              <ul role="list" className="ml-4 border-l border-white/10 space-y-0.5">
                 {services.map((service) => (
-                  <Link
-                    key={service.slug}
-                    to={`/${service.slug}`}
-                    className="block px-4 py-2.5 text-sm text-white/60 hover:text-white hover:bg-white/5"
-                  >
-                    {service.shortTitle}
-                  </Link>
+                  <li key={service.slug}>
+                    <Link
+                      key={service.slug}
+                      to={`/${service.slug}`}
+                      className="flex items-center px-4 py-2.5 min-h-[44px] text-sm text-white/70 hover:text-white hover:bg-white/5 transition-colors"
+                    >
+                      {service.shortTitle}
+                    </Link>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
 
             <div>
-              <Link to="/areas-we-serve" className="block px-4 py-3 text-sm font-medium text-white/90 hover:bg-white/5 rounded-lg">
+              <Link to="/areas-we-serve" className="block px-4 py-3 text-sm font-semibold text-white/90 hover:bg-white/5 rounded-lg">
                 Service Areas
               </Link>
-              <div className="ml-4 border-l border-white/10">
+              <ul role="list" className="ml-4 border-l border-white/10 space-y-0.5">
                 {serviceAreas.map((area) => (
-                  <Link
-                    key={area.slug}
-                    to={`/${area.slug}`}
-                    className="block px-4 py-2.5 text-sm text-white/60 hover:text-white hover:bg-white/5"
-                  >
-                    {area.name}
-                  </Link>
+                  <li key={area.slug}>
+                    <Link
+                      key={area.slug}
+                      to={`/${area.slug}`}
+                      className="flex items-center px-4 py-2.5 min-h-[44px] text-sm text-white/70 hover:text-white hover:bg-white/5 transition-colors"
+                    >
+                      {area.name}
+                    </Link>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
 
             <Link

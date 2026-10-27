@@ -1,21 +1,22 @@
 import { Link } from 'react-router-dom';
-import { Phone, MapPin, ArrowRight, ShieldCheck, MessageSquare, Hammer, Zap, CheckCircle } from 'lucide-react';
+import { Phone, MapPin, ArrowRight, ShieldCheck, MessageSquare, Hammer, Zap, CheckCircle, UserCheck } from 'lucide-react';
 import SEO from '@/components/SEO';
 import PageHero from '@/components/PageHero';
 import CallToAction from '@/components/CallToAction';
+import TrustCredentials from '@/components/TrustCredentials';
 import { businessInfo } from '@/data/siteData';
 
 export default function AboutPage() {
   return (
     <>
       <SEO
-        title="About Us | D Best Electrical Service - College Park, GA"
-        description="Learn about D Best Electrical Service, a College Park, GA-based electrical service provider serving homeowners throughout south metro Atlanta. Call 470-414-6473."
+        title="About Samuel Ware & D Best Electrical Service | College Park, GA"
+        description="Meet Samuel Ware, Master Electrician with 15+ years of experience leading D Best Electrical Service in College Park, GA. Licensed, $1M insured, and 1-yr warranty."
         canonicalPath="about"
       />
       <PageHero
         title="About D Best Electrical Service"
-        subtitle="A local electrical service provider in College Park, Georgia, focused on safe work, clear communication, and careful workmanship."
+        subtitle="Led by Master Electrician Samuel Ware — providing safe, code-compliant residential electrical work across College Park and South Metro Atlanta."
         breadcrumb={[{ label: 'Home', path: '/' }, { label: 'About Us' }]}
       />
 
@@ -24,29 +25,36 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div>
               <span className="text-sm font-bold text-electric-600 uppercase tracking-wide">
-                Who We Are
+                Meet The Electrician & Owner
               </span>
               <h2 className="font-display font-bold text-3xl sm:text-4xl text-navy-900 mt-2 mb-6 leading-tight">
-                Your Trusted Electrician in College Park, GA
+                Samuel Ware &mdash; Master Electrician
               </h2>
-              <p className="text-base text-charcoal-600 leading-relaxed mb-4">
-                D Best Electrical Service is a locally operated, fully licensed, and insured electrical service provider based in College Park, Georgia. With over 15 years of dedicated residential experience, our team specializes in diagnosing complex electrical issues, performing whole-home rewires, and upgrading outdated electrical panels.
+              <p className="text-base text-charcoal-700 leading-relaxed mb-4">
+                D Best Electrical Service was founded by <strong>Samuel Ware</strong> with a single mission: to deliver honest, safety-first residential electrical work that homeowners can trust unconditionally. Holding a Georgia State Electrical Contractor License (Class II Non-Restricted #EN213601) and with over 15 years of hands-on experience, Mr. Ware personally oversees and conducts residential electrical projects throughout College Park and South Metro Atlanta.
               </p>
-              <p className="text-base text-charcoal-600 leading-relaxed mb-4">
-                We know that inviting a contractor into your home requires trust. That is why our business is built on complete transparency. We provide upfront pricing, arrive on time in fully stocked vehicles, and treat your property with the utmost respect.
+              <p className="text-base text-charcoal-700 leading-relaxed mb-4">
+                Inviting a technician into your home requires complete trust. Unlike large corporate franchises that dispatch unproven apprentices or push aggressive sales quotas, when you call D Best, you deal directly with Samuel Ware. Every diagnosis is explained in plain English, and all work is performed to the highest National Electrical Code (NEC) standards.
+              </p>
+              <p className="text-base text-charcoal-700 leading-relaxed mb-4">
+                We handle the complete permitting lifecycle for major projects: pulling municipal electrical permits with the City of College Park and Fulton County, coordinating temporary meter disconnects and reconnects directly with Georgia Power, and guaranteeing first-time inspection sign-offs.
               </p>
               <ul className="space-y-3 mt-6 mb-8">
                 <li className="flex items-start gap-3">
                   <ShieldCheck className="w-5 h-5 text-electric-500 flex-shrink-0 mt-0.5" />
-                  <span className="text-sm font-semibold text-charcoal-700">Fully Licensed & Insured Electricians</span>
+                  <span className="text-sm font-semibold text-charcoal-700">GA Master Electrician License #EN213601 (Class II Non-Restricted)</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle className="w-5 h-5 text-electric-500 flex-shrink-0 mt-0.5" />
-                  <span className="text-sm font-semibold text-charcoal-700">Over 15 Years of Residential Experience</span>
+                  <span className="text-sm font-semibold text-charcoal-700">Fully Insured with $1,000,000+ Commercial General Liability</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <CheckCircle className="w-5 h-5 text-electric-500 flex-shrink-0 mt-0.5" />
+                  <span className="text-sm font-semibold text-charcoal-700">1-Year Workmanship Warranty on All Labor &amp; Installations</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 text-electric-500 flex-shrink-0 mt-0.5" />
-                  <span className="text-sm font-semibold text-charcoal-700">Serving College Park, East Point, Union City & South Metro Atlanta</span>
+                  <span className="text-sm font-semibold text-charcoal-700">Physical Base: 1102 Dayna Dr, College Park, GA 30349</span>
                 </li>
               </ul>
             </div>
@@ -54,7 +62,7 @@ export default function AboutPage() {
               <div className="rounded-2xl overflow-hidden shadow-xl h-64">
                 <img
                   src="https://images.pexels.com/photos/27928759/pexels-photo-27928759.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
-                  alt="Focused licensed electrician working on a residential panel"
+                  alt="Samuel Ware, Master Electrician working on a residential panel"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -69,6 +77,9 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* Trust & Credentials Component */}
+      <TrustCredentials />
 
       {/* Values */}
       <section className="section-padding bg-charcoal-50">

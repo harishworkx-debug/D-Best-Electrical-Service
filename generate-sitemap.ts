@@ -27,7 +27,7 @@ staticPages.forEach(page => {
   const pageUrl = page === '/' ? `${DOMAIN}/` : `${DOMAIN}${page}`;
   sitemap += `  <url>
     <loc>${pageUrl}</loc>
-    <lastmod>2026-10-14</lastmod>
+    <lastmod>2026-10-27</lastmod>
   </url>\n`;
 });
 
@@ -35,7 +35,7 @@ staticPages.forEach(page => {
 services.forEach(service => {
   sitemap += `  <url>
     <loc>${DOMAIN}/${service.slug}</loc>
-    <lastmod>2026-10-14</lastmod>
+    <lastmod>2026-10-27</lastmod>
   </url>\n`;
 });
 
@@ -43,7 +43,7 @@ services.forEach(service => {
 serviceAreas.forEach(area => {
   sitemap += `  <url>
     <loc>${DOMAIN}/${area.slug}</loc>
-    <lastmod>2026-10-14</lastmod>
+    <lastmod>2026-10-27</lastmod>
   </url>\n`;
 });
 

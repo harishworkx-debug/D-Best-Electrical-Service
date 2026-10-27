@@ -3,10 +3,12 @@ import { businessInfo } from '@/data/siteData';
 
 export default function CallToAction({
   title = 'Need an Electrician in College Park, GA?',
-  description = 'Call D Best Electrical Service today. We will assess your electrical needs and arrange a visit at a time that works for you.',
+  description = 'Call D Best Electrical Service. We will assess your electrical needs and arrange a visit at a time that works for you.',
+  buttonText,
 }: {
   title?: string;
   description?: string;
+  buttonText?: string;
 }) {
   return (
     <section className="section-padding bg-navy-900 relative overflow-hidden">
@@ -31,7 +33,7 @@ export default function CallToAction({
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a href={businessInfo.phoneLink} className="btn-primary">
               <Phone className="w-5 h-5" />
-              Call {businessInfo.phoneDisplay}
+              {buttonText || `Call ${businessInfo.phoneDisplay}`}
             </a>
           </div>
         </div>
