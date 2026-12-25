@@ -269,7 +269,7 @@ export const services: ServiceData[] = [
     targetAnchorText: 'Electrical Wiring & Whole-Home Rewiring in College Park',
     icon: 'Cable',
     searchIntent: 'Old wiring replacement and new circuits',
-    targetQueryFocus: '2-prong ungrounded wire replacement, knob-and-tube, cloth wiring, aluminum wire mitigation',
+    targetQueryFocus: '2-prong ungrounded wire replacement, cloth wiring, aluminum wire mitigation',
     shortDescription:
       'Replacing aging, ungrounded cloth cables and aluminum wiring with modern copper branch circuits and dedicated appliance lines.',
     metaTitle: 'Electrical Wiring & Whole-Home Rewiring in College Park, GA | D Best',
@@ -1077,6 +1077,11 @@ export interface ServiceAreaData {
   slug: string;
   name: string;
   cityName: string;
+  featuredCta?: {
+    headline: string;
+    subheadline: string;
+    buttonText: string;
+  };
   primaryKeyword?: string;
   pagePurpose?: string;
   targetAnchorText?: string;
@@ -1327,9 +1332,9 @@ export const serviceAreas: ServiceAreaData[] = [
     coverageNotes: 'Covering historic Fairburn and expanding communities near Durham Lakes. Scheduled visits and daytime hazard response.',
     primaryService: 'electrical-wiring-rewiring-in-college-park-ga',
     description:
-      'Homeowners in Fairburn, GA rely on D Best Electrical Service for dependable residential electrical installations and wiring. Whether adding circuits for home additions along Senoia Road or upgrading panels in established neighborhoods, Master Electrician Samuel Ware ensures careful, durable workmanship with a 1-year warranty.',
+      'Looking for residential electrical service in Fairburn, GA? D Best Electrical Service provides electrical repair, wiring, panel upgrades, lighting installation, and other home electrical services. Based in College Park, we serve Fairburn homeowners by appointment, subject to service availability. Contact our team to discuss your electrical issue, arrange an assessment, and understand the next steps for your project.',
     metaTitle:
-      'Electrician in Fairburn, GA | D Best Electrical Service',
+      'Electrician in Fairburn, GA – Residential Electrical Repair and Installation | D Best',
     metaDescription:
       'Licensed residential electrician in Fairburn, GA. Rewiring, ceiling fans, panel upgrades, and lighting. Call Samuel Ware at 470-414-6473.',
     availableServicesList: [
@@ -1599,64 +1604,6 @@ export const serviceAreas: ServiceAreaData[] = [
       quote: "Mr. Samuel Ware saved the day! Something unprepared for went wrong when siding was being installed on our house. We needed an electrician! Thank goodness Mr. Ware came quickly, fixed the issue and handled having the power company restore power. We'd call him back any day for electrical work done right.",
       jobScope: 'Emergency Repair & Power Restoration'
     }
-  },
-  {
-    slug: 'electrician-lanett-al',
-    name: 'Lanett, AL',
-    cityName: 'Lanett',
-    featuredCta: {
-      headline: 'Planning a Major Rewiring or Panel Upgrade in Lanett, AL?',
-      subheadline: 'Dedicated scheduled service trips along the I-85 South corridor. Complete fuse-to-breaker panel replacements and older home rewiring by Master Electrician Samuel Ware.',
-      buttonText: 'Book Lanett Service Consultation: 470-414-6473'
-    },
-    county: 'Chambers County',
-    distanceFromHq: '72 miles via I-85 South',
-    typicalResponseTime: 'Scheduled Appointments',
-    dispatchCorridors: 'I-85 South Corridor',
-    serviceFocus: 'Comprehensive residential rewiring, main panel upgrades, and safety troubleshooting for older family homes.',
-    coverageNotes: 'Dedicated route along the I-85 South corridor. Scheduled major electrical projects and code-compliance inspections.',
-    primaryService: 'electrical-repairs-troubleshooting-in-college-park-ga',
-    description:
-      'D Best Electrical Service extends its premier residential electrical services along the I-85 corridor into Lanett, Alabama. Homeowners in Lanett trust Master Electrician Samuel Ware for comprehensive wiring overhauls, service panel upgrades, and durable electrical repairs completed with master-level attention to detail.',
-    metaTitle:
-      'Electrician in Lanett, AL | D Best Electrical Service',
-    metaDescription:
-      'Experienced residential electrician serving Lanett, AL. Rewiring, panel upgrades, troubleshooting, and lighting. Call Samuel Ware at 470-414-6473.',
-    availableServicesList: [
-      { name: 'Electrical Wiring & Whole-Home Rewiring', slug: 'electrical-wiring-rewiring-in-college-park-ga', context: 'Replacing hazardous aged wiring and modernizing older residential properties.' },
-      { name: 'Electrical Panel Upgrades (200A)', slug: 'electrical-panel-services-in-college-park-ga', context: 'Upgrading outdated fuse boxes and split-bus panels to reliable modern breaker systems.' },
-      { name: 'Electrical Safety Inspections', slug: 'electrical-safety-inspections-in-college-park-ga', context: 'Comprehensive diagnostic safety reviews of panels, grounding, and branch circuits.' },
-      { name: 'Outlet & Switch Replacement', slug: 'outlet-switch-installation-in-college-park-ga', context: 'Modernizing switches and adding GFCI protection in kitchens and bathrooms.' }
-    ],
-    localProjects: [
-      {
-        title: 'Full Residential Panel Upgrade & Service Overhaul',
-        neighborhood: 'Lanett Residential Area',
-        scope: 'Removed obsolete 100A fuse box, installed 200A main breaker panel, and driven ground rods.',
-        challenge: 'Aged fuse system was overloaded by modern air conditioning and kitchen appliances, blowing fuses regularly.',
-        solution: 'Replaced service with a 200A Square D panel, installed whole-home surge protection, and balanced branch circuits.',
-        outcome: 'Safe, reliable power distribution with room for future appliance expansion.',
-        image: 'https://images.pexels.com/photos/28950842/pexels-photo-28950842.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-        imageAlt: '200-amp service panel installation in Lanett home'
-      }
-    ],
-    localFaqs: [
-      {
-        question: 'How do you handle scheduling for Lanett, AL projects?',
-        answer: 'We schedule dedicated full-day and multi-day visits for Lanett homeowners to complete major rewiring, panel replacements, or comprehensive repairs efficiently in a single trip.'
-      },
-      {
-        question: 'Do you offer written estimates before starting work in Lanett?',
-        answer: 'Yes. We discuss the scope of work in advance and provide clear, upfront written pricing before any work begins.'
-      }
-    ],
-    localTestimonial: {
-      author: 'Shareef Raouf',
-      location: 'I-85 Service Area',
-      rating: 5,
-      quote: 'Knew what he was doing. Prompt and professional. I highly recommend him.',
-      jobScope: 'Panel & Electrical Service'
-    }
   }
 ];
 
@@ -1684,7 +1631,7 @@ export const generalFaqs = [
   {
     question: 'What areas does D Best Electrical Service cover?',
     answer:
-      'Our physical headquarters is at 1102 Dayna Dr, College Park, GA 30349. We actively serve College Park, East Point, Union City, Fairburn, Hapeville, South Atlanta, Riverdale, Peachtree City, and the I-85 South corridor into Lanett, AL. We do not charge travel surcharges within our core South Metro communities.',
+      'Our physical headquarters is at 1102 Dayna Dr, College Park, GA 30349. We actively serve College Park, East Point, Union City, Fairburn, Hapeville, South Atlanta, Riverdale, and Peachtree City. We do not charge travel surcharges within our core South Metro communities.',
   },
   {
     question: 'Who will actually perform the electrical work in my home?',

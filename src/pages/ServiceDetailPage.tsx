@@ -122,11 +122,8 @@ export default function ServiceDetailPage({ staticSlug }: { staticSlug?: string 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     {service.technicalStandards.map((std, idx) => (
                       <div key={idx} className="bg-white p-4 rounded-xl border border-charcoal-100 shadow-sm">
-                        <span className="text-[11px] font-bold tracking-wider uppercase text-electric-600 block mb-1">
-                          {std.code}
-                        </span>
-                        <div className="font-semibold text-sm text-navy-900 mb-1">{std.spec}</div>
-                        <p className="text-xs text-charcoal-600 leading-relaxed">{std.benefit}</p>
+                        <div className="font-semibold text-sm text-navy-900 mb-1">{std.label}</div>
+                        <p className="text-xs text-charcoal-600 leading-relaxed">{std.detail}</p>
                       </div>
                     ))}
                   </div>
